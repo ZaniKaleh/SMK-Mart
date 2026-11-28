@@ -226,23 +226,62 @@ def spiluser(Tanda):
     return users
 
 def tambahuser():
+    users = spiluser("Uni")
+    gkaman=True
+    lewatR=False
+    lewatP=False
+    lewatU=False
+    roleC=""
+    pwdC=""
+    unameC=""
+    pwd=""
     while True:
         print("\n== Tambah User Baru ==")
-        uname = input("\n0 untuk keluar\nMasukkan Username:\n").strip()
+        if lewatU:
+            uname = input(f"\n0 untuk keluar\nMasukkan Username (Enter jika maksud anda: {unameC}):\n").strip()
+            uname=unameC
+        else:
+            uname = input("\n0 untuk keluar\nMasukkan Username:\n").strip()
         if uname=="0".strip():
             return
-        role = input("Masukkan Role (Admin/Kasir/Pengelola Gudang):\n").upper().strip()
+        unameC=uname
+        lewatU=False
+        if lewatR:
+            role = input(f"Masukkan Role (Enter jika maksud anda: {roleC}):\n").upper().strip()
+            if role=="":
+                role=roleC
+        else:
+            role = input("Masukkan Role (Admin/Kasir/Pengelola Gudang):\n").upper().strip()
+        roleC=role
+        lewatR=False
         if role=="ADMIN" or role=="KASIR" or role=="PENGELOLA GUDANG":
-            pwd = input("Masukkan Password:\n").strip()
+            if lewatP:
+                pwd = input(f"Masukkan Password (Enter jika maksud anda: {pwdC}):\n").strip()
+                if pwd=="":
+                    pwd=pwdC
+            else:
+                pwd = input("Masukkan Password:\n").strip()
+            pwdC=pwd
+            lewatP=False
             if uname=="" or role=="" or pwd=="":
                 print("Semua kolom harus diisi")
             elif "|" in uname or "|" in pwd or "|" in role:
                 print("Nama, Role, atau Password tidak boleh mengandung '|'!")
             else:
-                break
+                for _,isi in users.items():
+                        if isi['Username']==uname:
+                            print("Username telah digunakan, gunakan yang lain!")
+                            lewatP=True
+                            lewatR=True
+                            break
+                        else:
+                            gkaman=False
         else:
             print("Pilih salah satu di antara Admin, Kasir, atau Pengelola Gudang!")
-    users = spiluser("Uni")
+            lewatP=True
+            lewatU=True
+        if gkaman==False:
+            break
     yangada=True
     while True:
         aidi=str(random.randrange(100000,999999))
