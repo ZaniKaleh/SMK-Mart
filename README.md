@@ -1,39 +1,61 @@
-# SMK Mart - Sistem Manajemen Kasir dan Gudang
+# SMK Mart
 
-SMK Mart adalah aplikasi antarmuka teks (CLI) berbasis Python yang dirancang untuk mengelola operasional minimarket. Aplikasi ini mendukung tiga peran utama pengguna, yaitu Admin, Kasir, dan Petugas Gudang. Sebagai sistem penyimpanan data, program ini memanfaatkan manipulasi file teks secara langsung sehingga tidak memerlukan instalasi aplikasi database tambahan.
+SMK Mart adalah aplikasi kasir berbasis teks yang dibuat dengan Python. Aplikasi ini menyediakan fitur untuk mengelola akun, barang, stok, transaksi, serta laporan penjualan dan laba.
 
-## Fitur Utama
+## Persyaratan
 
-*   **Sistem Login Terpusat**: Akses sistem dibatasi dan disesuaikan berdasarkan peran pengguna melalui verifikasi username dan password.
-*   **Menu Admin**: Admin memiliki kontrol untuk menambah, melihat, dan menghapus akun pengguna sistem. Admin juga dapat mencetak laporan penjualan berdasarkan tanggal, serta memiliki hak akses penuh untuk masuk ke menu Gudang maupun Kasir.
-*   **Menu Pengelola Gudang**: Petugas gudang dapat melihat daftar barang yang dilengkapi fitur pengurutan (sorting) secara ascending, descending, maupun per kategori. Tersedia juga fitur untuk mengedit stok, mendaftarkan barang atau kategori baru, serta menonaktifkan barang agar tidak tampil di kasir.
-*   **Menu Kasir**: Kasir dapat mencari barang, memasukkan barang ke dalam keranjang belanja, dan menghitung subtotal secara otomatis. Sistem juga akan menghitung uang kembalian dan mencetak struk transaksi di layar.
+- Python 3.10 atau lebih baru
+- Windows, karena program menggunakan modul `msvcrt` untuk membaca kata sandi
 
-## Struktur File
+## Menjalankan Program
 
-*   **Main.py**: File utama yang harus dieksekusi pertama kali untuk menjalankan program dan memilih peran.
-*   **Admin.py**: Berisi antarmuka dan alur kerja khusus untuk menu kontrol Admin.
-*   **Gudang.py**: Berisi antarmuka untuk fitur manajemen stok dan pendataan barang.
-*   **Kasir.py**: Berisi antarmuka sistem point-of-sale untuk memproses transaksi pembeli.
-*   **KerjaDatabase.py**: Modul inti yang berisi seluruh fungsi pemrosesan data, operasi baca-tulis file, hingga algoritma pengurutan data.
-*   **Stok.txt**: File teks sebagai basis data daftar barang, harga, jumlah stok, dan status aktif.
-*   **User.txt**: File teks sebagai basis data akun pengguna dan kata sandi.
-*   **Kategori.txt**: File teks untuk menyimpan referensi nama kategori beserta inisial kodenya.
+1. Unduh atau salin seluruh berkas proyek ke komputer.
+2. Buka terminal pada folder proyek.
+3. Jalankan perintah berikut:
 
-## Cara Menjalankan Program
+   ```bash
+   python Main.py
+   ```
 
-1.  Pastikan bahasa pemrograman Python sudah terinstal di perangkat.
-2.  Buka terminal atau command prompt.
-3.  Arahkan direktori terminal ke folder tempat file-file Python ini disimpan.
-4.  Ketik perintah `python Main.py` lalu tekan Enter.
+4. Masuk memakai akun yang telah tersedia pada `User.txt`.
+5. Pilih menu sesuai peran akun: admin, kasir, atau pengelola gudang.
 
-## Akun Default (Untuk Uji Coba)
+## Panduan Penggunaan
 
-Gunakan kredensial berikut untuk masuk ke dalam sistem saat pertama kali dijalankan:
+### Admin
 
-*   **Petugas Gudang**
-    *   Username: Kang_Gudang
-    *   Password: Gudang#12345
-*   **Kasir**
-    *   Username: Mbak_Kasir
-    *   Password: Kasir#12345
+Admin dapat mengelola akun melalui menu manajemen pengguna. Admin juga dapat membuka menu kasir dan gudang, membuat laporan penjualan berdasarkan tanggal, serta melihat perhitungan laba harian.
+
+### Pengelola Gudang
+
+Gunakan menu data barang untuk menampilkan daftar secara urut A sampai Z, urut Z sampai A, atau menurut kategori. Menu kelola barang dapat digunakan untuk mengubah nama, harga jual, dan stok minimum. Stok dapat ditambah atau dikurangi. Barang baru dapat didaftarkan, barang yang dinonaktifkan dapat dipulihkan, dan barang juga dapat dihapus.
+
+### Kasir
+
+Kasir dapat mencari barang memakai nama atau ID, atau memilih barang dari daftar. Masukkan jumlah yang dibeli untuk menambahkannya ke keranjang. Jumlah barang di keranjang dapat dikurangi sebelum pembayaran. Masukkan uang tunai pelanggan untuk menghitung kembalian dan menyimpan transaksi.
+
+## Fitur
+
+- Login dengan hak akses sesuai peran pengguna.
+- Pengelolaan akun: melihat, menambah, mengedit, menonaktifkan, dan memulihkan akun.
+- Pengelolaan barang, kategori, harga jual, stok, serta batas stok minimum.
+- Tampilan barang menurut kategori dan pengurutan nama.
+- Pencarian barang memakai nama atau ID.
+- Keranjang belanja dengan penghitungan subtotal dan total.
+- Pemeriksaan ketersediaan stok saat penjualan.
+- Pembayaran tunai, penghitungan kembalian, dan tampilan struk.
+- Pencatatan transaksi dan rincian stok pada berkas teks.
+- Laporan penjualan serta perhitungan laba berdasarkan tanggal.
+
+## Berkas Data
+
+- `User.txt`: akun pengguna.
+- `Stok.txt`: daftar barang, kategori, stok, harga, stok minimum, dan status barang.
+- `Kategori.txt`: nama kategori beserta kode ID barang.
+- `Ditelstok.txt`: rincian penambahan stok dan harga modal.
+- `Laporan.txt`: catatan transaksi.
+- `Laba.txt`: hasil perhitungan laba.
+
+## Catatan
+
+Program menyimpan data langsung ke berkas teks di folder proyek. Simpan salinan cadangan berkas data secara berkala. Kata sandi akun yang disimpan program menggunakan hash.
