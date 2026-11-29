@@ -18,12 +18,12 @@ def Kasirnya(role,username):
         total = 0
         temu=False
         print("\nOpsi Kasir:")
-        print("1 = Cari/Lihat Barang")
-        print("2 = Jual Barang (Masukkan ID)")
-        print("999= Kembali ke Login")
-        print("0= Keluar")
+        print("1    : Cari/Lihat Barang")
+        print("2    : Jual Barang (Masukkan ID)")
+        print("999  : Kembali ke Login")
+        print("0    : Keluar")
         if role=="ADMIN":
-            print("000= Kembali ke Menu Admin")
+            print("000  : Kembali ke Menu Admin")
         opsi = input("Pilih Opsi:\n")
 
         if opsi == "1":
@@ -76,8 +76,7 @@ def Kasirnya(role,username):
                         break
 
                     if beli > 0:
-                        akhir,modal,rincian=KerjaDatabase.transaksi(beli, hasilbeli)
-
+                        akhir,_,rincian=KerjaDatabase.transaksi(beli, hasilbeli)
                         if akhir == 0:
                             print("Pembelian gagal! Stok kurang atau ID tidak valid.")
                         else:

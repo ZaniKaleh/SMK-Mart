@@ -10,18 +10,18 @@ def punyaadmin(username, role):
     while True:
                 print("\n---------Selamat Datang di Kontrol Admin---------")
                 print("Tugas apa yang ingin dilakukan?")
-                print("1= Manajemen User (Lihat/Tambah/Hapus)")
-                print("2= Buat laporan Penjualan")
-                print("3= Buka Menu Gudang")
-                print("4= Buka Menu Kasir")
-                print("5= Buat laporan Laba")
-                print("999= Kembali ke Login")
-                tugasadmin=input("0= Untuk keluar\n")
+                print("1    : Manajemen User (Lihat/Tambah/Hapus)")
+                print("2    : Buat laporan Penjualan")
+                print("3    : Buka Menu Gudang")
+                print("4    : Buka Menu Kasir")
+                print("5    : Buat laporan Laba")
+                print("999  : Kembali ke Login")
+                tugasadmin=input("0= Untuk keluar\n").strip()
                 match tugasadmin:
                     case "1":
                         while tugasadmin=="1":
-                            print("\n1. Lihat User\n2. Tambah User\n3. Hapus User\n4. Aktifkan User\n0. Kembali\n")
-                            pilih = input("Pilih aksi:\n")
+                            print("\n1. Lihat User\n2. Tambah User\n3. Hapus User\n4. Aktifkan User\n5. Edit User\n0. Kembali\n")
+                            pilih = input("Pilih aksi:\n").strip()
                             daftaruser=KerjaDatabase.spiluser("Pos")
                             if pilih == "1":
                                 if len(daftaruser)<=0:
@@ -29,17 +29,26 @@ def punyaadmin(username, role):
                                 else:
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                 print("="*67+"\n")
-                            elif pilih.strip()== "2":
+                            elif pilih== "2":
                                 KerjaDatabase.tambahuser()
-                            elif pilih.strip()== "3":
+                            elif pilih== "3":
                                 if len(daftaruser)<=0:
                                     print("Tidak terdapat User!")
                                 else:
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                 KerjaDatabase.hapususer()
-                            elif pilih.strip()=="4":
+                            elif pilih=="4":
                                 KerjaDatabase.diaktifkanuser()
-                            elif pilih.strip()=="0":
+                            elif pilih=="5":
+                                if len(daftaruser)<=0:
+                                    print("Tidak terdapat User!")
+                                else:
+                                    KerjaDatabase.tampilkan_user(daftaruser)
+                                    Nahidi=input("Masukkan ID User yang ingin Anda edit!\n")
+                                    while not Nahidi.isalnum():
+                                        Nahidi=input("Hanya masukkan huruf dan angka!")
+                                    KerjaDatabase.edituser(Nahidi)
+                            elif pilih=="0":
                                 break
                             else:
                                 print("Input tidak valid!")

@@ -11,14 +11,14 @@ def Gudangnya(username, role):
     while True:
                 print("\n---------Selamat Datang di Bagian Gudang---------")
                 print("Tugas Apa yang Ingin Dijalankan?")
-                print("1= Data Barang")
-                print("2= Kelola Barang")
-                print("3= Tambahkan Barang Baru")
-                print("4= Pulihkan atau Hapus barang")
-                print("999= Kembali ke Login")
-                print("0= Keluar Menu")
+                print("1    : Data Barang")
+                print("2    : Kelola Barang")
+                print("3    : Tambahkan Barang Baru")
+                print("4    : Pulihkan atau Hapus barang")
+                print("999  : Kembali ke Login")
+                print("0    : Keluar Menu")
                 if role=="ADMIN":
-                    print("000= Kembali ke Menu Admin")
+                    print("000  : Kembali ke Menu Admin")
                 tugas=input()
                 match tugas:
                     case "1":
@@ -147,4 +147,3 @@ def Gudangnya(username, role):
                             print("Input anda tidak valid!")
                     case _:
                         print("Input anda tidak valid!")
-

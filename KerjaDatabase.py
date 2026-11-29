@@ -239,11 +239,17 @@ def tambahuser():
         print("\n== Tambah User Baru ==")
         if lewatU:
             uname = input(f"\n0 untuk keluar\nMasukkan Username (Enter jika maksud anda: {unameC}):\n").strip()
-            uname=unameC
+            if uname =="":
+                uname=unameC
         else:
-            uname = input("\n0 untuk keluar\nMasukkan Username:\n").strip()
+            uname = input("\n0 untuk keluar\nMasukkan Username (Tidak boleh mengandung spasi dan '|'):\n").strip()
         if uname=="0".strip():
             return
+        while " " in uname or "\t" in uname or "|" in uname:
+            if " " in uname or "\t" in uname:
+                uname=input("Username tidak boleh berisi spasi!\n")
+            if "|" in uname:
+                uname=input("Username tidak boleh berisi '|'\n")
         unameC=uname
         lewatU=False
         if lewatR:
@@ -260,7 +266,12 @@ def tambahuser():
                 if pwd=="":
                     pwd=pwdC
             else:
-                pwd = input("Masukkan Password:\n").strip()
+                pwd = input("Masukkan Password (Tidak boleh mengandung spasi dan '|'):\n").strip()
+            while " " in pwd or "\t" in pwd or "|" in pwd:
+                if " " in pwd or "\t" in pwd:
+                    pwd=input("Password tidak boleh berisi spasi!\n")
+                if "|" in pwd:
+                    pwd=input("Password tidak boleh berisi '|'\n")
             pwdC=pwd
             lewatP=False
             if uname=="" or role=="" or pwd=="":
@@ -1018,3 +1029,131 @@ def Pewe(prompt="Password : "):
             password += karakter
             print("*", end="", flush=True)
     return password
+
+def edituser(idi):
+    daftar0=spiluser("Uni")
+    for aidi,ini in daftar0.items():
+        if aidi==idi:
+            print("ID User ditemukan!")
+            if ini['Role']=="ADMIN":
+                mP=Pewe("\nMasukkan Password akun tujuan untuk memverifikasi bahwa ini memang Anda atau Anda memang diminta mengganti!\n").strip()
+                vf=cekdulu(idi, mP)
+                if vf=="Aman":
+                    pass
+                elif vf=="":
+                    print("Maaf, Password tidak diterima.")
+            else:
+                vf="Aman"
+            if vf=="Aman":
+                while True:
+                    daftar=spiluser('Uni')
+                    hal1=input("\n1  : Ubah Username\n2  : Ubah Password\n3  : Ubah Role\n0  : Kembali\n\n").strip()
+                    match hal1:
+                        case "1":
+                            while True:
+                                uAman=True
+                                uname1=input("Ubah Username menjadi apa? (Tidak boleh mengandung spasi dan '|')\n").strip()
+                                while " " in uname1 or "\t" in uname1 or "|" in uname1:
+                                    if " " in uname1 or "\t" in uname1:
+                                        uname1=input("Username tidak boleh berisi spasi!\n")
+                                    if "|" in uname1:
+                                        uname1=input("Username tidak boleh berisi '|'\n")
+                                for id_u, itu1 in daftar.items():
+                                    if itu1['Username']==uname1 and id_u!=aidi:
+                                        print("Username tersebut telah digunakan!")
+                                        uAman=False
+                                        break
+                                if uAman:
+                                    daftar[aidi] = {
+                                        "Username": uname1,
+                                        "Role": ini['Role'],
+                                        "Password": ini['Password'],
+                                        "Kondisi": ini.get('Kondisi', '1')
+                                    }
+
+                                    with User.open('w',encoding='utf-8') as file:
+                                        for id_u, det in daftar.items():
+                                            file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
+                                    print("Perubahan Username disimpan!")
+                                    break
+                        case "2":
+                            while True:
+                                pwd1=input("Ubah Password menjadi apa? (Tidak boleh mengandung spasi dan '|')\n").strip()
+                                while " " in pwd1 or "\t" in pwd1 or "|" in pwd1:
+                                    if " " in pwd1 or "\t" in pwd1:
+                                        pwd1=input("Password tidak boleh berisi spasi!\n")
+                                    if "|" in pwd1:
+                                        pwd1=input("Password tidak boleh berisi '|'\n")
+                                daftar[aidi] = {
+                                    "Username": ini['Username'],
+                                    "Role": ini['Role'],
+                                    "Password": hashPewe(pwd1),
+                                    "Kondisi": ini.get('Kondisi', '1')
+                                }
+
+                                with User.open('w',encoding='utf-8') as file:
+                                    for id_u, det in daftar.items():
+                                        file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
+                                print("Perubahan Password disimpan!")
+                                break
+
+                        case "3":
+                            while True:
+                                uAman=False
+                                role1=input("Ubah Role menjadi apa? (Admin/Kasir/Pengelola Gudang)\n").strip().upper()
+                                match role1:
+                                    case "ADMIN":
+                                        uAman=True
+                                        break
+                                    case "KASIR":
+                                        uAman=True
+                                        break
+                                    case "PENGELOLA GUDANG":
+                                        uAman=True
+                                        break
+                                    case _:
+                                        print("Masukkan salah satu yang tepat!")
+                            if uAman:
+                                daftar[aidi] = {
+                                    "Username": ini['Username'],
+                                    "Role": role1,
+                                    "Password": ini['Password'],
+                                    "Kondisi": ini.get('Kondisi', '1')
+                                }
+
+                                with User.open('w',encoding='utf-8') as file:
+                                    for id_u, det in daftar.items():
+                                        file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
+                                print("Perubahan Role disimpan!")
+                                break
+                        case "0":
+                            return
+                        case _:
+                            print("Masukkan input yang valid!")
+
+def cekdulu(idicek, passwordcek):
+    loginkan = spiluser("Uni")
+    kondisilogin = ""
+
+    for aidi, detailuser in loginkan.items():
+        cocok, _ = cekPewe(
+            passwordcek, detailuser['Password']
+        )
+
+        if aidi == idicek and cocok:
+            if detailuser['Kondisi'] == "0":
+                while True:
+                    print("Akun ini sedang dinonaktifkan, ingin tetap lanjut? (Y/n)")
+                    jawab=input().strip().upper()
+                    if jawab=="Y" or "":
+                        kondisilogin="Aman"
+                        break
+                    elif jawab=="N":
+                        break
+                    else:
+                        print("Masukkan input yang valid!")
+            else:
+                kondisilogin="Aman"
+            break
+
+    return kondisilogin
