@@ -1,12 +1,12 @@
 from ast import While
 from copyreg import dispatch_table
-import Main
 import sys
 
 import KerjaDatabase
 
 
 def Gudangnya(username, role):
+    import Main
     from Admin import punyaadmin
     while True:
                 print("\n---------Selamat Datang di Bagian Gudang---------")

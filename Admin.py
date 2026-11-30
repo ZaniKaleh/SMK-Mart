@@ -1,12 +1,11 @@
 import sys
 
-import Gudang
-import Kasir
-import KerjaDatabase
-import Main
-
-
 def punyaadmin(username, role):
+    import Gudang
+    import Kasir
+    import KerjaDatabase
+    import Main
+
     while True:
                 print("\n---------Selamat Datang di Kontrol Admin---------")
                 print("Tugas apa yang ingin dilakukan?")

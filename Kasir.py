@@ -1,13 +1,13 @@
 from ast import While
 from pprint import PrettyPrinter
-import Main
 import sys
 
-import KerjaDatabase
 
 
 def Kasirnya(role,username):
     from Admin import punyaadmin
+    import Main
+    import KerjaDatabase
 
     print("\n---------Selamat Datang di Bagian Kasir---------")
 
