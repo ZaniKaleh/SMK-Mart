@@ -144,6 +144,7 @@ def spilstok(job):
                     harga = int(parts[4])
                     stok_min = int(parts[5])
                     aktif = int(parts[6]) if len(parts) > 6 else 1
+                    barcode=parts[7] if len(parts)>7 else "-"
 
                     if job == "EXC" and aktif==1 or job!="ADMIN" and job!="EXC" and aktif==0:
                         continue
@@ -154,7 +155,8 @@ def spilstok(job):
                         'Stok': stok_jml,
                         'Harga': harga,
                         'Stok Minimum': stok_min,
-                        'Kondisi': aktif
+                        'Kondisi': aktif,
+                        'Barcode':barcode
                     }
     except FileNotFoundError:
         pass
@@ -368,7 +370,7 @@ def simpanstok(dataterbaru):
         for kat, isikat in dataterbaru.items():
             for aidi, detail in isikat.items():
                 kondisi = detail.get('Kondisi', 1)
-                file.write(f"{kat}|{aidi}|{detail['Nama Barang']}|{detail['Stok']}|{detail['Harga']}|{detail['Stok Minimum']}|{kondisi}\n")
+                file.write(f"{kat}|{aidi}|{detail['Nama Barang']}|{detail['Stok']}|{detail['Harga']}|{detail['Stok Minimum']}|{kondisi}|{detail['Barcode']}\n")
 def simpancadang(Ini):
     with Ditelstok.open('w', encoding='utf-8') as file:
         for isi in Ini:
@@ -557,7 +559,7 @@ def serch(Aidibarang, role):
     otw=spilstok(role)
     for _, isinya in otw.items():
         for Aidiya, ditails in isinya.items():
-            if Aidibarang==Aidiya:
+            if Aidibarang==Aidiya or Aidibarang==ditails['Barcode']:
                 if role=="ADMIN":
                     if ditails['Kondisi']==0:
                         return "@#"
@@ -578,6 +580,7 @@ def serch(Aidibarang, role):
                         harga = f"Rp {ditails['Harga']:,.0f}".replace(",", ".")
                         print(f"{Aidiya:<10} | {ditails['Nama Barang']:<30} | {ditails['Stok']:>6} pcs | {harga:>16}")
                         return Aidiya
+
     return "#$"
 
 def transaksi(jumlahbeli, aidibrg):
@@ -585,7 +588,7 @@ def transaksi(jumlahbeli, aidibrg):
     ringkas=0
     for _, lain1 in ambil.items():
         for aidi, lain2 in lain1.items():
-            if aidi==aidibrg:
+            if aidi==aidibrg or aidibrg==lain2['Barcode']:
                 if lain2['Kondisi']==0:
                     return ringkas, 0,[]
                 if lain2['Stok']>=jumlahbeli:
@@ -608,7 +611,7 @@ def keranjangnya(idygy, keranjang, beli, akhir,rincian):
     ditemukan = False
     for _, ntar in z.items():
         for idi, sisay in ntar.items():
-            if idi == idygy:
+            if idi == idygy or idygy==sisay['Barcode']:
                 ditemukan = True
                 dikeranjang=False
                 for item in keranjang:
@@ -748,6 +751,11 @@ def nambahbarang():
     stkm=input("Masukkan stok minimum:\n")
     while not stkm.isdigit():
         stkm=input("Masukkan angka yang valid:\n")
+    brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()
+    while not brcd.isdigit():
+        brcd=input("Hanya masukkan angka!\n").strip()
+    if brcd=="":
+        brcd="-"
 
     if kat not in stok:
         stok[kat]={}
@@ -757,7 +765,8 @@ def nambahbarang():
         'Stok': stk,
         'Harga': hrg,
         'Stok Minimum': stkm,
-        'Kondisi': 1
+        'Kondisi': 1,
+        "Barcode":brcd
     }
     simpanstok(stok)
     print(f"{nam} berhasil ditambahkan!")

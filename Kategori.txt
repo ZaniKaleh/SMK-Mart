@@ -5,3 +5,4 @@ kendaraan|KND
 snack|SNK
 obat|OBT
 furnitur|FNT
+minuman|MNM
