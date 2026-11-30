@@ -47,6 +47,7 @@ snack|SNK003|Biskuit cokelat|24|2500|5|1|
 snack|SNK004|Keripik kentang|18|8000|5|1|
 snack|SNK005|Wafer cokelat|30|2000|8|1|
 snack|SNK006|Permen mint|50|1000|10|1|
+snack|SNK007|nabati Ahh|10|1000|2|1|8993175548182
 obat|OBT001|Promag|20|5000|20|1|
 obat|OBT002|Plester luka|15|5000|4|1|
 obat|OBT003|Vitamin C tablet|10|12000|3|1|

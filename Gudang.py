@@ -1,5 +1,6 @@
 from ast import While
 from copyreg import dispatch_table
+from modulefinder import test
 import sys
 
 import KerjaDatabase
@@ -99,16 +100,33 @@ def Gudangnya(username, role):
                                         case "Udah":
                                             print("Berhasil restock!")
                                 case "3":
-                                    cekstok=KerjaDatabase.spilstok(role)
-                                    KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIKURANGI", True)
-                                    ubah=input("Masukkan ID barang yang ingin Anda kurangi stoknya!\n").upper().strip()
+                                    cekstok=KerjaDatabase.spilstok("ADMIN")
+                                    tes=KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIKURANGI", True)
+                                    if tes=="0":
+                                        break
+                                    if tes:
+                                        ubah=tes
+                                        tes=None
+                                    else:
+                                        ubah = input("Masukkan ID Barang yang ingin dikurangi!\n").upper().strip()
                                     while not ubah.isalnum():
                                         ubah=input("Hanya masukkan huruf dan angka!\n").upper().strip()
+                                    while True:
+                                        alasan=input("\nApa alasan anda mengurangi stok?\n1 : Salah ketik\n2 : Barang rusak/Kadaluwarsa\n\n").strip()
+                                        match alasan:
+                                            case "1":
+                                                alasan="salket"
+                                                break
+                                            case "2":
+                                                alasan="rsk"
+                                                break
+                                            case _:
+                                                print("Masukkan input yang valid!")
                                     dikurang=input("Stoknya ingin dikurangi berapa?\n")
                                     while not dikurang.isdigit():
                                         dikurang=input("Hanya masukkan angka!\n")
                                     dikurang=int(dikurang)
-                                    hapushasil=KerjaDatabase.kurangibarang(ubah, dikurang)
+                                    hapushasil=KerjaDatabase.kurangibarang(ubah, dikurang,alasan)
                                     match hapushasil:
                                         case "Blum":
                                             print("ID Barang tidak valid!")

@@ -35,22 +35,11 @@ def Kasirnya(role,username):
                     KerjaDatabase.tampilkan_barang(f, role, "DAFTAR SELURUH BARANG SMK MART")
                 elif kata_kunci.strip()=="999":
                     break
-                elif kata_kunci.isdigit():
-                    hasil_cari = {}
-                    for kat, det in f.items():
-                        for idi, laina in det.items():
-                            if kata_kunci ==laina['Barcode']:
-                                hasil_cari.setdefault(kat, {})[idi] = laina
-                    if hasil_cari:
-                        KerjaDatabase.tampilkan_barang(hasil_cari, role, "HASIL PENCARIAN BARANG")
-                    else:
-                        print("Barang tidak ditemukan!")
-
                 else:
                     hasil_cari = {}
                     for kat, det in f.items():
                         for idi, laina in det.items():
-                            if kata_kunci in idi.lower() or kata_kunci in laina['Nama Barang'].lower():
+                            if kata_kunci in idi.lower() or kata_kunci in laina['Nama Barang'].lower() or kata_kunci==laina['Barcode']:
                                 hasil_cari.setdefault(kat, {})[idi] = laina
                     if hasil_cari:
                         KerjaDatabase.tampilkan_barang(hasil_cari, role, "HASIL PENCARIAN BARANG")
@@ -75,13 +64,13 @@ def Kasirnya(role,username):
                 while not idygy.isalnum():
                     idygy=input("Hanya masukkan huruf dan angka!\n").upper().strip()
                 hasilbeli = KerjaDatabase.serch(idygy, role)
-                if hasilbeli==idygy and idygy.isdigit():
+                if idygy.isdigit() and hasilbeli not in ("#$", "@#"):
                     beli=1
                     akhir,_,rincian=KerjaDatabase.transaksi(beli,hasilbeli)
                     if akhir == 0:
                         print("Pembelian gagal! Stok kurang atau ID tidak valid.")
                     else:
-                        keranjang=KerjaDatabase.keranjangnya(idygy, keranjang, beli, akhir,rincian)
+                        keranjang=KerjaDatabase.keranjangnya(hasilbeli, keranjang, beli, akhir,rincian)
                         total += akhir
                         print(f"\nBarang ditambahkan ke keranjang. Subtotal item ini: Rp {akhir:,.0f}".replace(",", "."))
                         while True:

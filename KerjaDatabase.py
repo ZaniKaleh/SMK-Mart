@@ -15,7 +15,7 @@ Laporannya=Basenya/"Laporan.txt"
 Kategori=Basenya/"Kategori.txt"
 Ditelstok=Basenya/"Ditelstok.txt"
 Labanya=Basenya/"Laba.txt"
-
+Labahari=Basenya/"Labahari.txt"
 
 UKURAN_HALAMAN = 10
 
@@ -38,6 +38,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
     while True:
         if bersihkan:
             bersihkan_layar()
+        bersihkan=True
         awal = halaman * ukuran_halaman
         akhir = awal + ukuran_halaman
         print(judul + f" (Halaman {halaman + 1}/{total_halaman})")
@@ -46,13 +47,13 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
             print(keterangan)
         else:
             print(f"N = Halaman Selanjutnya | P = Halaman Sebelumnya | {keterangan}")
-        pilihan = input().strip().lower()
-        if pilihan == "n":
+        pilihan = input().strip().upper()
+        if pilihan == "N":
             if halaman < total_halaman - 1:
                 halaman += 1
             else:
                 print("Sudah berada di halaman terakhir.")
-        elif pilihan == "p":
+        elif pilihan == "P":
             if halaman > 0:
                 halaman -= 1
             else:
@@ -71,6 +72,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
             return pilihan
         else:
             print("Input tidak valid. Gunakan N, P, 0, atau masukkan ID barang.")
+            bersihkan=False
 
 def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG", dengan_minimum=False,
                      pilihan_langsung=False, keterangan="0 = Keluar"):
@@ -516,36 +518,32 @@ def restokbarang(Aidinya, nambah):
             break
     return hasil
 
-def kurangibarang(Aidinya, dikurangi):
-    datanya=spilstok("ADMIN")
-    hasil="Blum"
-    for kategori, detailygy in datanya.items():
-        for Idikan, ditel in detailygy.items():
-            if Idikan==Aidinya and ditel['Stok']>=dikurangi:
-                ditel['Stok']-=dikurangi
-                hasil="Dikurangi"
-            elif Idikan==Aidinya and ditel['Stok']<dikurangi:
-                hasil="Gk cukup"
-    simpanstok(datanya)
-    return hasil
-
 def hapusbarang():
     print("\n== Nonaktifkan Barang ==")
     cekdata = spilstok("BIASA")
     tampilkan_barang(cekdata, "BIASA", "DAFTAR BARANG UNTUK DINONAKTIFKAN", True)
-
+    semua = spilstok("ADMIN")
     Aidibarang = input("Masukkan ID barang yang ingin dinonaktifkan:\n").upper()
     ditemukan = False
-    for isikategori in cekdata.values():
-        if Aidibarang == isikategori:
-            isikategori[Aidibarang]['Kondisi'] = 0
-            simpanstok(cekdata)
-            print(f"Barang {Aidibarang} berhasil dinonaktifkan!")
-            ditemukan = True
+    for _, isikategori in cekdata.items():
+        for idi1, _ in isikategori.items():
+            if Aidibarang == idi1:
+                for _, isina in semua.items():
+                    for idi2, inilo in isina.items():
+                        if idi2 == Aidibarang:
+                            inilo['Kondisi'] = 0
+                            print(f"Barang {Aidibarang} berhasil dinonaktifkan!")
+                            ditemukan = True
+                            break
+                    if ditemukan:
+                        break
+                break
+        if ditemukan:
             break
     if not ditemukan:
         print("ID barang tidak ditemukan!")
-
+    else:
+        simpanstok(semua)
 def serch(Aidibarang, role):
     otw=spilstok(role)
     for _, isinya in otw.items():
@@ -668,7 +666,9 @@ def nambahbarang():
     print("================================================")
     print("             Penambahan Barang Baru")
     print("================================================\n")
-
+    cadang=cadangan()
+    w=datetime.now()
+    Posisi=w.strftime("%Y-%m-%d")
     Sukiaman = {}
     try:
         with Kategori.open("r",encoding='utf-8') as file_kat:
@@ -735,21 +735,28 @@ def nambahbarang():
     eidi = f"{inisial}{maks_id + 1:03d}"
     print(f"\nID Otomatis dibuat: {eidi}")
 
-    nam=input("Masukkan Nama Barangmu:\n")
-    stk=input("Masukkan Stok awal:\n")
+    nam=input("Masukkan Nama Barangmu:\n").strip()
+    while "|" in nam:
+        nam=input("Tidak boleh terdapat '|' dalam nama barang\n").strip()
+    stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
-        stk=input("Masukkan angka yang valid!:\n")
-    hrg=input("Masukkan harga:\n")
+        stk=input("Masukkan angka yang valid!:\n").strip()
+    hrgM=input("Masukkan harga modal:\n").strip()
+    while not hrgM.isdigit():
+        hrgM=input("Masukkan angka yang valid!\n").strip()
+    hrg=input("Masukkan harga jual:\n").strip()
     while not hrg.isdigit():
-        hrg=input("masukkan angka yang valid!:\n")
-    stkm=input("Masukkan stok minimum:\n")
+        hrg=input("masukkan angka yang valid!:\n").strip()
+    hrg=int(hrg)
+    stkm=input("Masukkan stok minimum:\n").strip()
     while not stkm.isdigit():
-        stkm=input("Masukkan angka yang valid:\n")
+        stkm=input("Masukkan angka yang valid:\n").strip()
+    stk=int(stk)
     brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()
     while not brcd.isdigit():
         brcd=input("Hanya masukkan angka!\n").strip()
     if brcd=="":
-        brcd="-"
+        brcd="0"
 
     if kat not in stok:
         stok[kat]={}
@@ -762,6 +769,14 @@ def nambahbarang():
         'Kondisi': 1,
         "Barcode":brcd
     }
+    cadang.append({
+        'ID':eidi,
+        'Urut':1,
+        'Tanggal':Posisi,
+        'Ditambah':stk,
+        'Harga Modal':hrgM
+    })
+    simpancadang(cadang)
     simpanstok(stok)
     print(f"{nam} berhasil ditambahkan!")
 
@@ -774,7 +789,7 @@ def laporan(bulan):
         total=0
         print(f"\n==== LAPORAN PENJUALAN TANGGAL {bulan} ====")
         for transaksi in laporan_data[bulan]:
-            print("")
+            print()
             print("-"*40)
             print(f"Tanggal: {transaksi['Tanggal']}")
             print(f"Kasir: {transaksi['Kasir']}")
@@ -840,22 +855,30 @@ def diaktifkan():
     print("\n== Pulihkan Barang ==")
     cekdata = spilstok("EXC")
     tampilkan_barang(cekdata, "ADMIN", "DAFTAR BARANG UNTUK DIPULIHKAN", True)
-
+    semua=spilstok("ADMIN")
     Aidibarang = input("Masukkan ID barang yang ingin dipulihkan:\n").upper()
     ditemukan = False
-    for isikategori in cekdata.values():
-        if Aidibarang in isikategori:
-            isikategori[Aidibarang]['Kondisi'] = 1
-            simpanstok(cekdata)
-            print(f"Barang {Aidibarang} berhasil diaktifkan!")
-            ditemukan = True
+    for _,isikategori in cekdata.items():
+        for Bradi, _ in isikategori.items():
+            if Aidibarang == Bradi:
+                for _, brobar in semua.items():
+                    for brodi, brodit in brobar.items():
+                        if Aidibarang == brodi:
+                            brodit['Kondisi'] = 1
+                            print(f"Barang {Aidibarang} berhasil diaktifkan!")
+                            ditemukan = True
+                break
+        if ditemukan:
             break
     if not ditemukan:
         print("ID barang tidak ditemukan!")
+    elif ditemukan:
+        simpanstok(semua)
 
 def diaktifkanuser():
     while True:
         daftar=spiluser("Neg")
+        semua=spiluser("Uni")
         tampilkan_user(daftar, "DAFTAR USER NONAKTIF SMK MART")
         aidi=input("Masukkan Aidi yang akan diaktifkan usernya!\n0 untuk keluar\n").strip()
         if aidi=="0":
@@ -906,7 +929,7 @@ def hitungbersih(idina, dibeli):
         for idi in ditel:
             if idi==idina:
                 for isi in cadang:
-                    if isi['ID']==idina or isi[''] and urut<isi['Urut']:
+                    if isi['ID']==idina and urut<isi['Urut']:
                         urut=isi['Urut']
                     if isi['ID']==idina and isi['Urut']==urut and dibeli>0 and isi['Ditambah']>0:
                         urut+=1
@@ -934,6 +957,116 @@ def hitungbersih(idina, dibeli):
     simpancadang(cadang)
     return total, hasil
 
+def kurangibarang(Aidinya, dikurangi, alasan):
+    urut = 1
+    datanya = spilstok("ADMIN")
+    cadang = cadangan()
+    hasil = "Blum"
+    inito=0
+    total=0
+    for _, detailygy in datanya.items():
+        for Idikan, ditel in detailygy.items():
+            if Idikan == Aidinya:
+                if ditel['Stok'] < dikurangi:
+                    hasil = "Gk cukup"
+                else:
+                    for isine in reversed(cadang):
+                        if isine['ID'] == Aidinya and isine['Ditambah'] > 0:
+                            if urut < isine['Urut']:
+                                urut = isine['Urut']
+                            asli = isine['Ditambah']
+                            inilo = dikurangi
+                            if asli >= inilo:
+                                isine['Ditambah'] -= inilo
+                                ditel['Stok'] -= inilo
+                                dikurangi = 0
+                                if alasan=="rsk":
+                                    inito=isine['Harga Modal']*inilo
+                                    total+=inito
+                            else:
+                                isine['Ditambah'] = 0
+                                ditel['Stok'] -= asli
+                                dikurangi -= asli
+                                if alasan=="rsk":
+                                    inito=isine['Harga Modal']*asli
+                                    total+=inito
+                            hasil = "Dikurangi"
+                            if dikurangi > 0:
+                                urut -= 1
+                            else:
+                                break
+                break
+    simpanstok(datanya)
+    simpancadang(cadang)
+    return hasil
+
+def bukahari():
+    keluar=[]
+    try:
+        with Labahari.open('r', encoding='utf-8') as file:
+            for line in file:
+                parts=line.strip().split('|')
+                thn=int(parts[0])
+                bln=int(parts[1])
+                tgl=int(parts[2])
+                brs=int(parts[3])
+                ktr=int(parts[4])
+                rsk=int(parts[5])
+                mdl=int(parts[6])
+
+                keluar.append({
+                    'Tahun':thn,
+                    'Bulan':bln,
+                    'Tanggal':tgl,
+                    'Laba Bersih':brs,
+                    'Laba Kotor':ktr,
+                    'Rugi Rusak':rsk,
+                    'Modal':mdl
+                })
+    except FileNotFoundError:
+        print("File tidak ditemukan!")
+    return keluar
+
+def simpanhari(bersih=0, kotor=0, rusak=0, modal=0):
+    w = datetime.now()
+    tgl = w.strftime("%Y|%m|%d")
+    data = bukahari()
+    ditemukan = False
+
+    for isi in data:
+        tgllama = (
+            f"{isi['Tahun']}|"
+            f"{isi['Bulan']:02d}|"
+            f"{isi['Tanggal']:02d}"
+        )
+
+        if tgllama == tgl:
+            isi['Laba Bersih'] += bersih
+            isi['Laba Kotor'] += kotor
+            isi['Rugi Rusak'] += rusak
+            isi['Modal'] += modal
+            ditemukan = True
+            break
+
+    if not ditemukan:
+        tahun, bulan, tanggal = tgl.split("|")
+        data.append({
+            'Tahun': int(tahun),
+            'Bulan': int(bulan),
+            'Tanggal': int(tanggal),
+            'Laba Bersih': bersih,
+            'Laba Kotor': kotor,
+            'Rugi Rusak': rusak,
+            'Modal': modal
+        })
+
+    with Labahari.open('w', encoding='utf-8') as file:
+        for isi in data:
+            file.write(
+                f"{isi['Tahun']}|{isi['Bulan']:02d}|{isi['Tanggal']:02d}|"
+                f"{isi['Laba Bersih']}|{isi['Laba Kotor']}|"
+                f"{isi['Rugi Rusak']}|{isi['Modal']}\n"
+            )
 
 def hapuskeranjang(ygdihapus, IDdihapus, rincian):
     cek = spilstok("ADMIN")
