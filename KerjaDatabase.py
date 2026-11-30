@@ -59,7 +59,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
                 print("Sudah berada di halaman pertama.")
         elif pilihan == "0":
             if bersihkan:
-                bersihkan_layar()
+                pass
             return "0"
         elif pilihan == "" and not pilihan_langsung:
             if bersihkan:
@@ -144,7 +144,7 @@ def spilstok(job):
                     harga = int(parts[4])
                     stok_min = int(parts[5])
                     aktif = int(parts[6]) if len(parts) > 6 else 1
-                    barcode=parts[7] if len(parts)>7 else "-"
+                    barcode=parts[7] if len(parts)>7 else "0"
 
                     if job == "EXC" and aktif==1 or job!="ADMIN" and job!="EXC" and aktif==0:
                         continue
@@ -521,21 +521,12 @@ def kurangibarang(Aidinya, dikurangi):
     hasil="Blum"
     for kategori, detailygy in datanya.items():
         for Idikan, ditel in detailygy.items():
-            if Idikan==Aidinya:
-                if ditel['Stok']==dikurangi:
-                    yakin=input("Anda yakin ingin menghapus barang ini secara permanen? (y/N)\n").upper().strip()
-                    while yakin!="Y" and yakin!="N":
-                        yakin=input("Masukkan y atau N!\n")
-                    if yakin=="Y":
-                        del kategori
-                        hasil="Dihapus"
-                    elif yakin=="N" or yakin=="":
-                        ditel['Stok']-=dikurangi
-                        hasil="Dikurangi"
-                simpanstok(datanya)
-                break
-        if hasil!="Blum":
-            break
+            if Idikan==Aidinya and ditel['Stok']>=dikurangi:
+                ditel['Stok']-=dikurangi
+                hasil="Dikurangi"
+            elif Idikan==Aidinya and ditel['Stok']<dikurangi:
+                hasil="Gk cukup"
+    simpanstok(datanya)
     return hasil
 
 def hapusbarang():
@@ -592,6 +583,8 @@ def transaksi(jumlahbeli, aidibrg):
                 if lain2['Kondisi']==0:
                     return ringkas, 0,[]
                 if lain2['Stok']>=jumlahbeli:
+                    if aidibrg==lain2['Barcode']:
+                        aidibrg=aidi
                     modal, rincian=hitungbersih(aidibrg, jumlahbeli)
                     lain2['Stok']-=jumlahbeli
                     simpanstok(ambil)
@@ -913,7 +906,7 @@ def hitungbersih(idina, dibeli):
         for idi in ditel:
             if idi==idina:
                 for isi in cadang:
-                    if isi['ID']==idina and urut<isi['Urut']:
+                    if isi['ID']==idina or isi[''] and urut<isi['Urut']:
                         urut=isi['Urut']
                     if isi['ID']==idina and isi['Urut']==urut and dibeli>0 and isi['Ditambah']>0:
                         urut+=1

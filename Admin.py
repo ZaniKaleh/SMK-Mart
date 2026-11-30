@@ -15,7 +15,7 @@ def punyaadmin(username, role):
                 print("4    : Buka Menu Kasir")
                 print("5    : Buat laporan Laba")
                 print("999  : Kembali ke Login")
-                tugasadmin=input("0= Untuk keluar\n").strip()
+                tugasadmin=input("0    : Untuk keluar\n\n").strip()
                 match tugasadmin:
                     case "1":
                         while tugasadmin=="1":

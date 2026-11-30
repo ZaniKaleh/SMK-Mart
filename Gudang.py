@@ -19,7 +19,7 @@ def Gudangnya(username, role):
                 print("0    : Keluar Menu")
                 if role=="ADMIN":
                     print("000  : Kembali ke Menu Admin")
-                tugas=input()
+                tugas=input("\n")
                 match tugas:
                     case "1":
                         while True:
@@ -104,7 +104,7 @@ def Gudangnya(username, role):
                                     ubah=input("Masukkan ID barang yang ingin Anda kurangi stoknya!\n").upper().strip()
                                     while not ubah.isalnum():
                                         ubah=input("Hanya masukkan huruf dan angka!\n").upper().strip()
-                                    dikurang=input("Stoknya ingin dikurangi berapa? (Masukkan seluruh stok yang tersedia untuk menghapus)\n")
+                                    dikurang=input("Stoknya ingin dikurangi berapa?\n")
                                     while not dikurang.isdigit():
                                         dikurang=input("Hanya masukkan angka!\n")
                                     dikurang=int(dikurang)
@@ -112,8 +112,8 @@ def Gudangnya(username, role):
                                     match hapushasil:
                                         case "Blum":
                                             print("ID Barang tidak valid!")
-                                        case "Dihapus":
-                                            print("ID Barang berhasil dihapus!")
+                                        case"Gk cukup":
+                                            print("Stok tidak cukup!")
                                         case "Dikurangi":
                                             print("Barang berhasil dikurangi!")
                                 case "0":

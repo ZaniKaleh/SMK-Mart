@@ -24,7 +24,7 @@ def Kasirnya(role,username):
         print("0    : Keluar")
         if role=="ADMIN":
             print("000  : Kembali ke Menu Admin")
-        opsi = input("Pilih Opsi:\n")
+        opsi = input("\nPilih Opsi:\n")
 
         if opsi == "1":
             kluaropsi=opsi
