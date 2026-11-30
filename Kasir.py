@@ -214,11 +214,13 @@ def Kasirnya(role,username):
                 if Belilagi==False:
                     break
 
-        elif opsi=="999"   :
+        elif opsi=="999":
+            KerjaDatabase.bersihkan_layar()
             Main.Login()
         elif opsi=="0":
             sys.exit()
         elif opsi=="000" and role=="ADMIN":
+            KerjaDatabase.bersihkan_layar()
             punyaadmin(username,role)
         else:
             print("Opsi tidak valid!")

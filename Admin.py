@@ -9,7 +9,7 @@ def punyaadmin(username, role):
     while True:
                 print("\n---------Selamat Datang di Kontrol Admin---------")
                 print("Tugas apa yang ingin dilakukan?")
-                print("1    : Manajemen User (Lihat/Tambah/Hapus)")
+                print("1    : Manajemen User")
                 print("2    : Buat laporan Penjualan")
                 print("3    : Buka Menu Gudang")
                 print("4    : Buka Menu Kasir")
@@ -73,7 +73,6 @@ def punyaadmin(username, role):
                                 if 1 <= tanggal <= hari_max[bulan - 1]:
                                     tgl_cari = f"{tahun}-{bulan:02d}-{tanggal:02d}"
                                     KerjaDatabase.laporan(tgl_cari)
-                                    break
                                 else:
                                     print("Tanggal tidak valid untuk bulan/tahun tersebut!")
                             else:
@@ -107,6 +106,7 @@ def punyaadmin(username, role):
                         else:
                             print("Bulan tidak valid! Masukkan angka 1-12.")
                     case "999":
+                        KerjaDatabase.bersihkan_layar()
                         Main.Login()
                     case "0":
                         sys.exit()

@@ -693,7 +693,7 @@ def nambahbarang():
 
     print("- [Atau ketik 'BARU' untuk membuat kategori baru]")
 
-    kat = input("\nMasukkan kategori barangmu:\n").lower()
+    kat = input("\nMasukkan kategori barangmu (0 untuk kembali):\n").lower().strip()
 
     if kat == "baru":
         kat = input("Masukkan nama kategori baru (contoh: minuman):\n").lower()
@@ -719,7 +719,8 @@ def nambahbarang():
 
             Sukiaman[kat] = inisial
             print(f">> Kategori '{kat.title()}' berhasil disimpan!")
-
+    elif kat=="0":
+        return
     elif kat not in Sukiaman:
         print("Kategori tidak valid/tidak terdaftar!")
         return
@@ -744,7 +745,7 @@ def nambahbarang():
     nam=input("Masukkan Nama Barangmu:\n")
     stk=input("Masukkan Stok awal:\n")
     while not stk.isdigit():
-        stk=input("masukkan angka yang valid!:\n")
+        stk=input("Masukkan angka yang valid!:\n")
     hrg=input("Masukkan harga:\n")
     while not hrg.isdigit():
         hrg=input("masukkan angka yang valid!:\n")

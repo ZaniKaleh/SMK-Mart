@@ -56,11 +56,11 @@ def Gudangnya(username, role):
                                             namabaru=input("Tidak boleh terdapat '|' pada nama barang!\n")
                                         hargabaru=input("Ubah harga jual menjadi berapa? (0 untuk lewati)\n")
                                         while not hargabaru.isdigit():
-                                            hargabaru=input("Hanya masukkan angka yang valid!")
+                                            hargabaru=input("Hanya masukkan angka yang valid!\n")
                                         hargabaru=int(hargabaru)
                                         minimbaru=input("Ubah stok minimum menjadi berapa? (0 untuk lewati)\n")
                                         while not minimbaru.isdigit():
-                                            minimbaru=input("Hanya masukkan angka yang valid!")
+                                            minimbaru=input("Hanya masukkan angka yang valid!\n")
                                         minimbaru=int(minimbaru)
                                         validasistok=KerjaDatabase.editbarang(ubah, namabaru,hargabaru,minimbaru)
                                         if validasistok=="Berubah":
@@ -137,11 +137,13 @@ def Gudangnya(username, role):
                                 case _:
                                     print("Masukkan antara angka 1, 2, atau 0!")
                     case "999":
+                        KerjaDatabase.bersihkan_layar()
                         Main.Login()
                     case "0":
                         sys.exit()
                     case "000":
                         if role=="ADMIN":
+                            KerjaDatabase.bersihkan_layar()
                             punyaadmin(username,role)
                         else:
                             print("Input anda tidak valid!")

@@ -18,10 +18,13 @@ def Login():
         password = KerjaDatabase.Pewe("\nMasukkan Password Anda\n")
         validasiuser=KerjaDatabase.login(username,password)
         if validasiuser =="YaAdmin" :
+            KerjaDatabase.bersihkan_layar()
             Admin.punyaadmin(username, "ADMIN")
         elif validasiuser=="YaKasir":
+            KerjaDatabase.bersihkan_layar()
             Kasir.Kasirnya("KASIR", username)
         elif validasiuser=="YaGudang":
+            KerjaDatabase.bersihkan_layar()
             Gudang.Gudangnya(username, "PENGELOLA GUDANG")
         else:
             print("Username, Password, atau Role Anda tidak valid!")
