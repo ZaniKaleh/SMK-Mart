@@ -481,6 +481,7 @@ def restokbarang(Aidinya, nambah):
     datanya=spilstok("ADMIN")
     cadang=cadangan()
     hasil="Blum"
+    total=0
     urut=0
     w=datetime.now()
     Posisi=w.strftime("%Y-%m-%d")
@@ -504,6 +505,8 @@ def restokbarang(Aidinya, nambah):
                     'Ditambah':nambah,
                     'Harga Modal':modal
                 })
+                total=nambah*modal
+                simpanhari(modal=total)
                 simpancadang(cadang)
                 hasil="Udah"
                 break
@@ -745,7 +748,7 @@ def nambahbarang():
     stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
         stk=input("Masukkan angka yang valid!:\n").strip()
-    hrgM=input("Masukkan harga modal:\n").strip()
+    hrgM=input("Masukkan harga modal (Per barang):\n").strip()
     while not hrgM.isdigit():
         hrgM=input("Masukkan angka yang valid!\n").strip()
     hrgM=int(hrgM)
@@ -783,7 +786,8 @@ def nambahbarang():
         'Ditambah':stk,
         'Harga Modal':hrgM
     })
-    simpanhari(modal=hrgM)
+    iyakah=hrgM*stk
+    simpanhari(modal=stk)
     simpancadang(cadang)
     simpanstok(stok)
     print(f"{nam} berhasil ditambahkan!")

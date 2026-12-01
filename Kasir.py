@@ -2,6 +2,8 @@ from ast import While
 from pprint import PrettyPrinter
 import sys
 
+from KerjaDatabase import simpanhari
+
 
 
 def Kasirnya(role,username):
@@ -214,6 +216,7 @@ def Kasirnya(role,username):
         else:
             print("Opsi tidak valid!")
         if len(keranjang) > 0:
+            KerjaDatabase.simpanhari(kotor=total)
             print("\n================ PEMBAYARAN ================")
             print(f"Total Belanja yang harus dibayar : Rp {total:,.0f}".replace(",", "."))
             while True:
