@@ -706,7 +706,7 @@ def nambahbarang():
                     break
 
             with Kategori.open("a",encoding='utf-8') as file_kat_append:
-                file_kat_append.write(f"\n{kat}|{inisial}\n")
+                file_kat_append.write(f"{kat}|{inisial}\n")
 
             Sukiaman[kat] = inisial
             print(f">> Kategori '{kat.title()}' berhasil disimpan!")
