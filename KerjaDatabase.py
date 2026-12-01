@@ -1,3 +1,4 @@
+from io import BufferedReader
 import msvcrt
 from pathlib import Path
 from datetime import datetime
@@ -731,20 +732,24 @@ def nambahbarang():
 
     eidi = f"{inisial}{maks_id + 1:03d}"
     print(f"\nID Otomatis dibuat: {eidi}")
-    iseng=False
-    nam=input("Masukkan Nama Barangmu:\n").strip()
-    while "|" in nam:
-        nam=input("Tidak boleh terdapat '|' dalam nama barang\n").strip()
+    nam=""
+    slesai=False
     for _, isin in stok.items():
         for _, lain in isin.items():
-            while lain['Nama Barang']==nam:
-                nam=input("Nama barang yang sama persis ditemukan, masukkan yang lain!:\n").strip()
-                while "|" in nam:
-                    nam=input("Tidak boleh terdapat '|' dalam nama barang\n").strip()
-                iseng=True
-            break
-        if iseng==True:
-            break
+                    while slesai==False:
+                        nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
+                        if  lain['Nama Barang']==nam:
+                            print("Nama barang yang sama persis ditemukan, masukkan yang lain!:")
+                            continue
+                        elif "|" in nam:
+                            print("Tidak boleh terdapat '|' dalam nama barang")
+                            continue
+                        elif len(nam)>22:
+                            print("Nama Barang tidak boleh melebihi 22 karakter!")
+                            continue
+                        else:
+                            slesai=True
+                            break
     stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
         stk=input("Masukkan angka yang valid!:\n").strip()

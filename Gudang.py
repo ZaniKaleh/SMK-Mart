@@ -8,6 +8,7 @@ import KerjaDatabase
 
 def Gudangnya(username, role):
     import Main
+    stok=KerjaDatabase.spilstok("ADMIN")
     from Admin import punyaadmin
     while True:
                 print("\n---------Selamat Datang di Bagian Gudang---------")
@@ -52,9 +53,24 @@ def Gudangnya(username, role):
                                     while not ubah.isalnum():
                                         ubah=input("Hanya masukkan huruf dan angka!\n").upper().strip()
                                     try:
-                                        namabaru=input("Ubah nama barang menjadi apa? (0 untuk lewati)\n").strip()
-                                        while "|" in namabaru:
-                                            namabaru=input("Tidak boleh terdapat '|' pada nama barang!\n")
+                                        namabaru=""
+                                        slesai=False
+                                        for _, isin in stok.items():
+                                            for _, lain in isin.items():
+                                                while slesai==False:
+                                                    namabaru=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
+                                                    if  lain['Nama Barang']==namabaru:
+                                                        print("Nama barang yang sama persis ditemukan, masukkan yang lain!:")
+                                                        continue
+                                                    elif "|" in namabaru:
+                                                        print("Tidak boleh terdapat '|' dalam nama barang")
+                                                        continue
+                                                    elif len(namabaru)>22:
+                                                        print("Nama Barang tidak boleh melebihi 22 karakter!")
+                                                        continue
+                                                    else:
+                                                        slesai=True
+                                                        break
                                         hargabaru=input("Ubah harga jual menjadi berapa? (0 untuk lewati)\n")
                                         while not hargabaru.isdigit():
                                             hargabaru=input("Hanya masukkan angka yang valid!\n")

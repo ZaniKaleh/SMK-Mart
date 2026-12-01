@@ -10,6 +10,8 @@ def Kasirnya(role,username):
     from Admin import punyaadmin
     import Main
     import KerjaDatabase
+    Viaipi=False
+    lagi=""
 
     print("\n---------Selamat Datang di Bagian Kasir---------")
 
@@ -62,7 +64,10 @@ def Kasirnya(role,username):
                     idygy = id_dari_halaman.upper().strip()
                     id_dari_halaman = None
                 else:
-                    idygy = input("Masukkan ID Barang yang dibeli oleh pelanggan!\n").upper().strip()
+                    if Viaipi==True:
+                        idygy=lagi
+                    else:
+                        idygy = input("Masukkan ID Barang yang dibeli oleh pelanggan!\n").upper().strip()
                 while not idygy.isalnum():
                     idygy=input("Hanya masukkan huruf dan angka!\n").upper().strip()
                 hasilbeli = KerjaDatabase.serch(idygy, role)
@@ -88,45 +93,57 @@ def Kasirnya(role,username):
                             lagi = input(
                                 "Apakah pelanggan ingin membeli lagi?\n1= Ya\n2= Tidak\n3= Hapus Barang di keranjang\n"
                             )
-                            match lagi:
-                                case "2":
-                                    Belilagi=False
+                            if lagi=="2":
+                                Belilagi=False
+                                break
+                            elif lagi== "1":
+                                break
+                            elif lagi== "3":
+                                if len(keranjang)==0:
+                                    print("Keranjang saat ini sedang kosong!")
+                                else:
+                                    idkeranjang=input("Masukkan ID barang di keranjang yang ingin dihapus!\n")
+                                    for isi in keranjang:
+                                        for idb, detail in isi.items():
+                                            if idkeranjang==idb:
+                                                temu=True
+                                                jumlahdikurangi=input("Berapa jumlah yang ingin dikurangi?\n")
+                                                while not jumlahdikurangi.isdigit():
+                                                    jumlahdikurangi=input("Masukkan angka yang valid!")
+                                                jumlahdikurangi=int(jumlahdikurangi)
+                                                if 0< jumlahdikurangi<=detail['Jumlah dibeli']:
+                                                    hasilkeranjang=KerjaDatabase.hapuskeranjang(jumlahdikurangi, idkeranjang, detail['Rincian'])
+                                                    if hasilkeranjang==True:
+                                                        total-=detail['Harga Satuan']*jumlahdikurangi
+                                                        detail['Jumlah dibeli']-=jumlahdikurangi
+                                                        detail['Harga']-=detail['Harga Satuan']*jumlahdikurangi
+                                                        if detail['Jumlah dibeli']==0:
+                                                            keranjang.remove(isi)
+                                                        print("Berhasil menghapus barang dari keranjang!")
+                                                    elif hasilkeranjang==False:
+                                                        print("Gagal menghapus!")
+                                                elif jumlahdikurangi>detail['Jumlah dibeli']:
+                                                    print("Jumlah yang dikurangi melebihi jumlah di keranjang!")
+                                            if temu:
+                                                break
+                                    if not temu:
+                                        print("Tidak terdapat barang dengan ID terebut di keranjangmu!")
+                            elif lagi.isdigit():
+                                amna=False
+                                for _, kan in inilah.items():
+                                    for _, ken in kan.items():
+                                        if lagi==ken['Barcode']:
+                                            amna=True
+                                            break
+                                    if amna==True:
+                                        break
+                                if amna==True:
+                                    Viaipi=True
                                     break
-                                case "1":
-                                    break
-                                case "3":
-                                    if len(keranjang)==0:
-                                        print("Keranjang saat ini sedang kosong!")
-                                    else:
-                                        idkeranjang=input("Masukkan ID barang di keranjang yang ingin dihapus!\n")
-                                        for isi in keranjang:
-                                            for idb, detail in isi.items():
-                                                if idkeranjang==idb:
-                                                    temu=True
-                                                    jumlahdikurangi=input("Berapa jumlah yang ingin dikurangi?\n")
-                                                    while not jumlahdikurangi.isdigit():
-                                                        jumlahdikurangi=input("Masukkan angka yang valid!")
-                                                    jumlahdikurangi=int(jumlahdikurangi)
-                                                    if 0< jumlahdikurangi<=detail['Jumlah dibeli']:
-                                                        hasilkeranjang=KerjaDatabase.hapuskeranjang(jumlahdikurangi, idkeranjang, detail['Rincian'])
-                                                        if hasilkeranjang==True:
-                                                            total-=detail['Harga Satuan']*jumlahdikurangi
-                                                            detail['Jumlah dibeli']-=jumlahdikurangi
-                                                            detail['Harga']-=detail['Harga Satuan']*jumlahdikurangi
-                                                            if detail['Jumlah dibeli']==0:
-                                                                keranjang.remove(isi)
-                                                            print("Berhasil menghapus barang dari keranjang!")
-                                                        elif hasilkeranjang==False:
-                                                            print("Gagal menghapus!")
-                                                    elif jumlahdikurangi>detail['Jumlah dibeli']:
-                                                        print("Jumlah yang dikurangi melebihi jumlah di keranjang!")
-                                                if temu:
-                                                    break
-                                        if not temu:
-                                            print("Tidak terdapat barang dengan ID terebut di keranjangmu!")
-
-                                case _:
+                                else:
                                     print("Input tidak valid!")
+                            else:
+                                print("Input tidak valid!")
                 elif hasilbeli == idygy:
                     while True:
                         try:
