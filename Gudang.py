@@ -104,11 +104,8 @@ def Gudangnya(username, role):
                                     tes=KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIKURANGI", True)
                                     if tes=="0":
                                         break
-                                    if tes:
-                                        ubah=tes
-                                        tes=None
                                     else:
-                                        ubah = input("Masukkan ID Barang yang ingin dikurangi!\n").upper().strip()
+                                        ubah = tes
                                     while not ubah.isalnum():
                                         ubah=input("Hanya masukkan huruf dan angka!\n").upper().strip()
                                     while True:

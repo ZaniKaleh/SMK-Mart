@@ -1,4 +1,3 @@
-from ast import While
 import msvcrt
 from pathlib import Path
 from datetime import datetime
@@ -62,13 +61,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
             if bersihkan:
                 pass
             return "0"
-        elif pilihan == "" and not pilihan_langsung:
-            if bersihkan:
-                bersihkan_layar()
-            return ""
-        elif pilihan_langsung and pilihan:
-            if bersihkan:
-                bersihkan_layar()
+        elif pilihan!="N" or pilihan!="P" or pilihan!="0" and pilihan.isalnum() or pilihan.isdigit():
             return pilihan
         else:
             print("Input tidak valid. Gunakan N, P, 0, atau masukkan ID barang.")
@@ -667,6 +660,7 @@ def nambahbarang():
     print("             Penambahan Barang Baru")
     print("================================================\n")
     cadang=cadangan()
+
     w=datetime.now()
     Posisi=w.strftime("%Y-%m-%d")
     Sukiaman = {}
@@ -734,16 +728,27 @@ def nambahbarang():
 
     eidi = f"{inisial}{maks_id + 1:03d}"
     print(f"\nID Otomatis dibuat: {eidi}")
-
+    iseng=False
     nam=input("Masukkan Nama Barangmu:\n").strip()
     while "|" in nam:
         nam=input("Tidak boleh terdapat '|' dalam nama barang\n").strip()
+    for _, isin in stok.items():
+        for _, lain in isin.items():
+            while lain['Nama Barang']==nam:
+                nam=input("Nama barang yang sama persis ditemukan, masukkan yang lain!:\n").strip()
+                while "|" in nam:
+                    nam=input("Tidak boleh terdapat '|' dalam nama barang\n").strip()
+                iseng=True
+            break
+        if iseng==True:
+            break
     stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
         stk=input("Masukkan angka yang valid!:\n").strip()
     hrgM=input("Masukkan harga modal:\n").strip()
     while not hrgM.isdigit():
         hrgM=input("Masukkan angka yang valid!\n").strip()
+    hrgM=int(hrgM)
     hrg=input("Masukkan harga jual:\n").strip()
     while not hrg.isdigit():
         hrg=input("masukkan angka yang valid!:\n").strip()
@@ -753,11 +758,13 @@ def nambahbarang():
         stkm=input("Masukkan angka yang valid:\n").strip()
     stk=int(stk)
     brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()
-    while not brcd.isdigit():
-        brcd=input("Hanya masukkan angka!\n").strip()
     if brcd=="":
         brcd="0"
-
+    while not brcd.isdigit():
+        brcd=input("Hanya masukkan angka! (Enter untuk lewati)\n").strip()
+        if brcd=="":
+            brcd="0"
+            break
     if kat not in stok:
         stok[kat]={}
 
@@ -776,6 +783,7 @@ def nambahbarang():
         'Ditambah':stk,
         'Harga Modal':hrgM
     })
+    simpanhari(modal=hrgM)
     simpancadang(cadang)
     simpanstok(stok)
     print(f"{nam} berhasil ditambahkan!")
@@ -996,6 +1004,8 @@ def kurangibarang(Aidinya, dikurangi, alasan):
                             else:
                                 break
                 break
+    if alasan=="rsk":
+        simpanhari(rusak=total)
     simpanstok(datanya)
     simpancadang(cadang)
     return hasil
@@ -1041,14 +1051,21 @@ def simpanhari(bersih=0, kotor=0, rusak=0, modal=0):
         )
 
         if tgllama == tgl:
-            isi['Laba Bersih'] += bersih
-            isi['Laba Kotor'] += kotor
-            isi['Rugi Rusak'] += rusak
-            isi['Modal'] += modal
+            if kotor>0:
+                isi['Laba Kotor']+=kotor
+                isi['Laba Bersih']+=kotor
+            if rusak>0:
+                isi['Rugi Rusak']+=rusak
+                isi['Laba Bersih']-=rusak
+            if modal>0:
+                isi['Modal']+=modal
+                isi['Laba Bersih']-=modal
             ditemukan = True
             break
 
     if not ditemukan:
+        if bersih <= 0:
+            bersih = kotor - rusak - modal
         tahun, bulan, tanggal = tgl.split("|")
         data.append({
             'Tahun': int(tahun),

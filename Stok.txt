@@ -4,10 +4,10 @@ alat tulis|ATS003|Tipex|19|3000|10|1|
 alat tulis|ATS004|Penghapus Pensil|40|1000|10|1|
 alat tulis|ATS005|Penggaris|18|5000|10|1|
 alat tulis|ATS006|Buku tulis|25|5000|8|1|
-alat tulis|ATS007|Spidol|11|6000|4|1|
+alat tulis|ATS007|Spidol|7|6000|4|1|
 alat tulis|ATS008|Lem kertas|10|4000|3|1|
 alat tulis|ATS009|Buku gambar|15|7000|4|1|
-alat tulis|ATS010|Pensil HB Faber-Castell|35|11000|7|1|4005401171003
+alat tulis|ATS010|Pensil HB Faber-Castell|34|11000|7|1|4005401171003
 alat tulis|ATS011|Penghapus Faber-Castell|17|7000|3|1|9556089882309
 sembako|SMB001|Beras|20|16000|10|1|
 sembako|SMB002|Minyak|25|7000|10|1|
@@ -55,6 +55,7 @@ obat|OBT004|Minyak kayu putih 60 ml|8|18000|3|1|
 furnitur|FNT001|Meja|10|2000000|2|0|
 furnitur|FNT002|Kursi plastik|6|85000|2|1|
 furnitur|FNT003|Rak plastik kecil|4|75000|1|1|
+furnitur|FNT004|Meja Kerja|20|3400000|1|1|0
 minuman|MNM001|Air mineral 600 ml|24|3500|6|1|
 minuman|MNM002|Teh kemasan 350 ml|20|4000|5|1|
 minuman|MNM003|Susu UHT 250 ml|18|6000|5|1|
