@@ -6,3 +6,5 @@ snack|SNK
 obat|OBT
 furnitur|FNT
 minuman|MNM
+
+hiburan|HBR
