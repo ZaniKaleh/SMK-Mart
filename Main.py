@@ -10,6 +10,7 @@ import os;os.system("")
 def Login():
     gagal=0
     batas=5
+    KerjaDatabase.bersihkan_layar()
     print("\033[33m===========================================================================\033[0m")
     print("                         Selamat Datang di SMK MART              ")
     print("\033[33m===========================================================================\033[0m")

@@ -261,7 +261,7 @@ def Kasirnya(role,username):
             kotorA=total-modal
             KerjaDatabase.simpanhari(kotor=kotorA)
             while True:
-                pembeli=input("Apakah ada pembeli lagi?\nY= Kembali ke menu Kasir\nn= Kembali ke menu Login\n\n").upper().strip()
+                pembeli=input("Apakah ada pembeli lagi?\nY= Kembali ke menu Kasir\nn= Kembali ke menu sebelumnya\n\n").upper().strip()
                 match pembeli:
                     case "Y":
                         break
