@@ -253,7 +253,13 @@ def Kasirnya(role,username):
                     print("Harap masukkan angka nominal uang yang valid!")
 
             KerjaDatabase.strok(username, keranjang, total, uang_pembeli, kembalian)
-            KerjaDatabase.simpanhari(kotor=total)
+            modal = 0
+            for isi in keranjang:
+                for idb, detail in isi.items():
+                    for rincian in detail['Rincian']:
+                        modal += rincian['Ditambah'] * rincian['Harga Modal']
+            kotorA=total-modal
+            KerjaDatabase.simpanhari(kotor=kotorA)
             while True:
                 pembeli=input("Apakah ada pembeli lagi?\nY= Kembali ke menu Kasir\nn= Kembali ke menu Login\n\n").upper().strip()
                 match pembeli:

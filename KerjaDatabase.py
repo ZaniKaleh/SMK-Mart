@@ -794,7 +794,7 @@ def nambahbarang():
         'Harga Modal':hrgM
     })
     iyakah=hrgM*stk
-    simpanhari(modal=stk)
+    simpanhari(modal=iyakah)
     simpancadang(cadang)
     simpanstok(stok)
     print(f"{nam} berhasil ditambahkan!")
@@ -858,7 +858,7 @@ def laba(tanggal, Kondisi="",):
                 if idb not in barang:
                     barang.append(idb)
                 total_modal += detail.get('Modal', 0)
-    laba_kotor = total_harga
+    laba_kotor = total_harga - total_modal
     laba_bersih = total_harga - total_modal
     if Kondisi=="Lihat":
         print(f"\n=========== PERHITUNGAN LABA {tanggal} ============")
@@ -1053,6 +1053,7 @@ def simpanhari(bersih=0, kotor=0, rusak=0, modal=0):
     tgl = w.strftime("%Y|%m|%d")
     data = bukahari()
     ditemukan = False
+    kotorD=0
 
     for isi in data:
         tgllama = (
