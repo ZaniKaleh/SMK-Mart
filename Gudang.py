@@ -15,8 +15,6 @@ def Gudangnya(username, role):
                 print("Tugas Apa yang Ingin Dijalankan?")
                 print("1    : Data Barang")
                 print("2    : Kelola Barang")
-                print("3    : Tambahkan Barang Baru")
-                print("4    : Pulihkan atau Hapus barang")
                 print("999  : Kembali ke Login")
                 print("0    : Keluar Menu")
                 if role=="ADMIN":
@@ -44,7 +42,7 @@ def Gudangnya(username, role):
                                 print("Masukkan input yang valid!")
                     case "2":
                         while True:
-                            pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi/Hapus barang\n0= Kembali\n\n")
+                            pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi/Hapus barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
                             match pilih2:
                                 case "1":
                                     cekstok=KerjaDatabase.spilstok(role)
@@ -147,26 +145,26 @@ def Gudangnya(username, role):
                                             print("Stok tidak cukup!")
                                         case "Dikurangi":
                                             print("Barang berhasil dikurangi!")
+                                case "4":
+                                    KerjaDatabase.nambahbarang()
+                                case "5":
+                                    while True:
+                                        try:
+                                            opsi4=int(input("Ingin menghapus atau memulihkan barang?\n1= Hapus\n2= Pulihkan\n0= Keluar\n\n"))
+                                        except ValueError:
+                                            print("Masukkan angka")
+                                            continue
+                                        match opsi4:
+                                            case 1:
+                                                KerjaDatabase.hapusbarang()
+                                            case 2:
+                                                KerjaDatabase.diaktifkan()
+                                            case 0:
+                                                break
+                                            case _:
+                                                print("Masukkan antara angka 1, 2, atau 0!")
                                 case "0":
                                     break
-                    case "3":
-                        KerjaDatabase.nambahbarang()
-                    case "4":
-                        while True:
-                            try:
-                                opsi4=int(input("Ingin menghapus atau memulihkan barang?\n1= Hapus\n2= Pulihkan\n0= Keluar\n\n"))
-                            except ValueError:
-                                print("Masukkan angka")
-                                continue
-                            match opsi4:
-                                case 1:
-                                    KerjaDatabase.hapusbarang()
-                                case 2:
-                                    KerjaDatabase.diaktifkan()
-                                case 0:
-                                    break
-                                case _:
-                                    print("Masukkan antara angka 1, 2, atau 0!")
                     case "999":
                         KerjaDatabase.bersihkan_layar()
                         Main.Login()

@@ -1200,15 +1200,12 @@ def edituser(idi):
     for aidi,ini in daftar0.items():
         if aidi==idi:
             print("ID User ditemukan!")
-            if ini['Role']=="ADMIN":
-                mP=Pewe("\nMasukkan Password akun tujuan untuk memverifikasi bahwa ini memang Anda atau Anda memang diminta mengganti!\n").strip()
-                vf=cekdulu(idi, mP)
-                if vf=="Aman":
-                    pass
-                elif vf=="":
-                    print("Maaf, Password tidak diterima.")
-            else:
-                vf="Aman"
+            mP=Pewe("\nMasukkan Password akun tujuan untuk memverifikasi bahwa ini memang Anda atau Anda memang diminta mengganti!\n").strip()
+            vf=cekdulu(idi, mP)
+            if vf=="Aman":
+                pass
+            elif vf=="":
+                print("Maaf, Password tidak diterima.")
             if vf=="Aman":
                 while True:
                     daftar=spiluser('Uni')
