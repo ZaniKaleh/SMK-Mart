@@ -3,7 +3,8 @@ import msvcrt
 from pathlib import Path
 from datetime import datetime
 import random
-import os; os.system("")
+import os
+from shutil import register_unpack_format; os.system("")
 import hashlib
 import hmac
 import secrets
@@ -140,7 +141,9 @@ def spilstok(job):
                     harga = int(parts[4])
                     stok_min = int(parts[5])
                     aktif = int(parts[6]) if len(parts) > 6 else 1
-                    barcode=parts[7] if len(parts)>7 else "0"
+                    barcode=parts[7] if len(parts)>7 else "-"
+                    if barcode=="":
+                        barcode="-"
 
                     if job == "EXC" and aktif==1 or job!="ADMIN" and job!="EXC" and aktif==0:
                         continue
@@ -168,13 +171,17 @@ def cadangan():
                 tanggal=parts[2]
                 stoktambah=int(parts[3])
                 modal=int(parts[4])
+                kedal=parts[5] if len(parts)>5 else "-"
+                if kedal=="":
+                    kedal="-"
 
                 cadangan.append({
                     'ID':idi,
                     'Urut':urut,
                     'Tanggal':tanggal,
                     'Ditambah':stoktambah,
-                    'Harga Modal':modal
+                    'Harga Modal':modal,
+                    'Kedaluwarsa':kedal
                 })
     except FileNotFoundError:
         pass
@@ -370,7 +377,7 @@ def simpanstok(dataterbaru):
 def simpancadang(Ini):
     with Ditelstok.open('w', encoding='utf-8') as file:
         for isi in Ini:
-            file.write(f"{isi['ID']}|{isi['Urut']}|{isi['Tanggal']}|{isi['Ditambah']}|{isi['Harga Modal']}\n")
+            file.write(f"{isi['ID']}|{isi['Urut']}|{isi['Tanggal']}|{isi['Ditambah']}|{isi['Harga Modal']}|{isi['Kedaluwarsa']}\n")
 def simpanlaporan(omtewe, bulan):
     with Laporannya.open('a',encoding='utf-8') as file:
         barang_strings = []
@@ -483,6 +490,7 @@ def restokbarang(Aidinya, nambah):
     cadang=cadangan()
     hasil="Blum"
     total=0
+    kdl="-"
     urut=0
     w=datetime.now()
     Posisi=w.strftime("%Y-%m-%d")
@@ -492,19 +500,27 @@ def restokbarang(Aidinya, nambah):
                 for isi in cadang:
                     if Aidinya==isi['ID'] and urut<isi['Urut']:
                         urut=isi['Urut']
+                        kdl=isi['Kedaluwarsa']
                 urut+=1
                 modal=input("Masukkan modal dari barang ini (Per barang)\n")
                 while not modal.isdigit():
                     modal=input("Hanya masukkan angka!")
                 modal=int(modal)
                 ditel['Stok']+=nambah
+                if kdl!="-":
+                    kdl=input("Masukkan tanggal kedarluwarsa barang\n").strip()
+                    hasil=tanggalcoy(kdl)
+                    while hasil==False:
+                        kdl=input("Masukkan tanggal kedarluwarsa yang valid!\n").strip()
+                        hasil=tanggalcoy(kdl)
                 simpanstok(datanya)
                 cadang.append({
                     'ID':Aidinya,
                     'Urut':urut,
                     'Tanggal':Posisi,
                     'Ditambah':nambah,
-                    'Harga Modal':modal
+                    'Harga Modal':modal,
+                    'Kedaluwarsa':kdl
                 })
                 total=nambah*modal
                 simpanhari(modal=total)
@@ -767,14 +783,19 @@ def nambahbarang():
     while not stkm.isdigit():
         stkm=input("Masukkan angka yang valid:\n").strip()
     stk=int(stk)
+    kdl=input("Masukkan tanggal kedarluwarsa barang (Jika barang dapat kadarluwarsa. Jika tidak, Enter untuk melewati)\n").strip()
+    hasil=tanggalcoy(kdl)
+    while hasil==False and kdl!="":
+        kdl=input("Masukkan tanggal kedarluwarsa yang valid! (Jika barang dapat kadarluwarsa. Jika tidak, Enter untuk melewati)\n").strip()
+        hasil=tanggalcoy(kdl)
+    if kdl=="":
+        kdl="-"
     brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()
-    if brcd=="":
-        brcd="0"
     while not brcd.isdigit():
-        brcd=input("Hanya masukkan angka! (Enter untuk lewati)\n").strip()
         if brcd=="":
-            brcd="0"
+            brcd="-"
             break
+        brcd=input("Hanya masukkan angka! (Enter untuk lewati)\n").strip()
     if kat not in stok:
         stok[kat]={}
 
@@ -791,7 +812,8 @@ def nambahbarang():
         'Urut':1,
         'Tanggal':Posisi,
         'Ditambah':stk,
-        'Harga Modal':hrgM
+        'Harga Modal':hrgM,
+        'Kedaluwarsa':kdl
     })
     iyakah=hrgM*stk
     simpanhari(modal=iyakah)
@@ -970,7 +992,8 @@ def hitungbersih(idina, dibeli):
                             'Urut':isi['Urut'],
                             'Tanggal':isi['Tanggal'],
                             'Ditambah':dambil,
-                            'Harga Modal':mdl
+                            'Harga Modal':mdl,
+                            'Kedaluwarsa':isi['Kedaluwarsa']
                         })
                         total+=iniuntung
     simpancadang(cadang)
@@ -1340,3 +1363,10 @@ def miriplaba(awal, akhir):
     print(f"Total Rugi Rusak  : Rp {smuarugi:,.0f}".replace(",", "."))
     print(f"Total Laba Bersih : Rp {smuabersih:,.0f}".replace(",", "."))
     print("=" * 55)
+
+def tanggalcoy(cek):
+    try:
+        tanggal=datetime.strptime(cek, "%Y-%m-%d")
+        return tanggal.strftime("%Y-%m-%d")==cek
+    except ValueError:
+        return False

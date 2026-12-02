@@ -1,7 +1,7 @@
 alat tulis|ATS001|Bolpoin|16|3000|10|1|
 alat tulis|ATS002|Pensil|30|1500|10|1|
 alat tulis|ATS003|Tipex|19|3000|10|1|
-alat tulis|ATS004|Penghapus Pensil|40|1000|10|1|
+alat tulis|ATS004|Penghapus Pensil|38|1000|10|1|
 alat tulis|ATS005|Penggaris|18|5000|10|1|
 alat tulis|ATS006|Buku tulis|25|5000|8|1|
 alat tulis|ATS007|Spidol|7|6000|4|1|
