@@ -627,6 +627,7 @@ def keranjangnya(idygy, keranjang, beli, akhir,rincian):
 def strok(username, keranjang, total, uang, kembalian):
     w=datetime.now()
     Posisi=w.strftime("%Y-%m-%d %H:%M")
+    khusus=w.strftime("%Y-%m-%d")
     bulan=w.strftime("%m")
     terjual=0
     print("\n================= STRUK PEMBELIAN =================")
@@ -644,7 +645,7 @@ def strok(username, keranjang, total, uang, kembalian):
     print(f"TOTAL BELANJA   : Rp {total:,.0f}".replace(",", "."))
     print(f"TUNAI DIBAYAR   : Rp {uang:,.0f}".replace(",", "."))
     print(f"KEMBALIAN       : Rp {kembalian:,.0f}".replace(",", "."))
-    print("")
+    print()
     print(f"Waktu Pembelian : {Posisi}")
     print("=====================================================\n")
 
@@ -658,6 +659,7 @@ def strok(username, keranjang, total, uang, kembalian):
         "Barang yang dibeli": keranjang,
     }
     simpanlaporan(formatakhir, bulan)
+    laba(khusus, Kondisi="Tulis")
 
 def nambahbarang():
     print("================================================")
@@ -840,7 +842,7 @@ def simpanlaba(tanggal, laba_kotor, laba_bersih, barang):
     with Labanya.open('a', encoding='utf-8') as file:
         file.write(f"{tanggal} | {laba_kotor} | {laba_bersih} | {'#'.join(barang)}\n")
 
-def laba(tanggal):
+def laba(tanggal, Kondisi="",):
     laporan_data = spillaporan()
     if tanggal not in laporan_data:
         print(f"Tidak ada data penjualan untuk tanggal {tanggal}.")
@@ -856,17 +858,17 @@ def laba(tanggal):
                 if idb not in barang:
                     barang.append(idb)
                 total_modal += detail.get('Modal', 0)
-
     laba_kotor = total_harga
     laba_bersih = total_harga - total_modal
-    print(f"\n==== PERHITUNGAN LABA TANGGAL {tanggal} ====")
-    print(f"Total Modal       : Rp {total_modal:,.0f}".replace(",", "."))
-    print(f"Total Harga       : Rp {total_harga:,.0f}".replace(",", "."))
-    print(f"Laba Kotor        : Rp {laba_kotor:,.0f}".replace(",", "."))
-    print(f"Laba Bersih       : Rp {laba_bersih:,.0f}".replace(",", "."))
-    simpanlaba(tanggal, laba_kotor, laba_bersih, barang)
-    print("Hasil perhitungan berhasil disimpan ke Laba.txt.")
-
+    if Kondisi=="Lihat":
+        print(f"\n=========== PERHITUNGAN LABA {tanggal} ============")
+        print(f"Total Modal       : Rp {total_modal:,.0f}".replace(",", "."))
+        print(f"Total Harga       : Rp {total_harga:,.0f}".replace(",", "."))
+        print(f"Laba Kotor        : Rp {laba_kotor:,.0f}".replace(",", "."))
+        print(f"Laba Bersih       : Rp {laba_bersih:,.0f}".replace(",", "."))
+        return
+    elif Kondisi=="Tulis":
+        simpanlaba(tanggal, laba_kotor, laba_bersih, barang)
 
 def diaktifkan():
     print("\n== Pulihkan Barang ==")
@@ -1319,3 +1321,24 @@ def cekdulu(idicek, passwordcek):
             break
 
     return kondisilogin
+
+def miriplaba(awal, akhir):
+    cek=bukahari()
+    smuabersih=0
+    smuakotor=0
+    smuarugi=0
+    smuamodal=0
+
+    for iyakah in cek:
+        asli=f"{iyakah['Tahun']}-{iyakah['Bulan']:02d}-{iyakah['Tanggal']:02d}"
+        if awal<=asli<=akhir:
+            smuabersih+=iyakah['Laba Bersih']
+            smuakotor+=iyakah['Laba Kotor']
+            smuarugi+=iyakah['Rugi Rusak']
+            smuamodal+=iyakah['Modal']
+    print(f"\n=========== RINGKASAN LABA {awal} s.d. {akhir} ===========")
+    print(f"Total Modal       : Rp {smuamodal:,.0f}".replace(",", "."))
+    print(f"Total Laba Kotor : Rp {smuakotor:,.0f}".replace(",", "."))
+    print(f"Total Rugi Rusak  : Rp {smuarugi:,.0f}".replace(",", "."))
+    print(f"Total Laba Bersih : Rp {smuabersih:,.0f}".replace(",", "."))
+    print("=" * 55)

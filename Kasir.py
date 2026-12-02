@@ -233,7 +233,6 @@ def Kasirnya(role,username):
         else:
             print("Opsi tidak valid!")
         if len(keranjang) > 0:
-            KerjaDatabase.simpanhari(kotor=total)
             print("\n================ PEMBAYARAN ================")
             print(f"Total Belanja yang harus dibayar : Rp {total:,.0f}".replace(",", "."))
             while True:
@@ -254,6 +253,7 @@ def Kasirnya(role,username):
                     print("Harap masukkan angka nominal uang yang valid!")
 
             KerjaDatabase.strok(username, keranjang, total, uang_pembeli, kembalian)
+            KerjaDatabase.simpanhari(kotor=total)
             while True:
                 pembeli=input("Apakah ada pembeli lagi?\nY= Kembali ke menu Kasir\nn= Kembali ke menu Login\n\n").upper().strip()
                 match pembeli:

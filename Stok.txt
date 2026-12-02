@@ -7,7 +7,7 @@ alat tulis|ATS006|Buku tulis|25|5000|8|1|
 alat tulis|ATS007|Spidol|7|6000|4|1|
 alat tulis|ATS008|Lem kertas|10|4000|3|1|
 alat tulis|ATS009|Buku gambar|15|7000|4|1|
-alat tulis|ATS010|Pensil Faber-Castell|34|11000|7|1|4005401171003
+alat tulis|ATS010|Pensil Faber-Castell|33|11000|7|1|4005401171003
 alat tulis|ATS011|Hapus Faber-Castell|17|7000|3|1|9556089882309
 sembako|SMB001|Beras|20|16000|10|1|
 sembako|SMB002|Minyak|25|7000|10|1|
