@@ -2,6 +2,7 @@ from ast import While
 from copyreg import dispatch_table
 from modulefinder import test
 import sys
+import os; os.system("")
 
 import KerjaDatabase
 
@@ -11,7 +12,7 @@ def Gudangnya(username, role):
     stok=KerjaDatabase.spilstok("ADMIN")
     from Admin import punyaadmin
     while True:
-                print("\n---------Selamat Datang di Bagian Gudang---------")
+                print("\n\033[33m---------Selamat Datang di Bagian Gudang---------\033[0m")
                 print("Tugas Apa yang Ingin Dijalankan?")
                 print("1    : Data Barang")
                 print("2    : Kelola Barang")
@@ -39,7 +40,7 @@ def Gudangnya(username, role):
                             elif metode=="4":
                                 break
                             else:
-                                print("Masukkan input yang valid!")
+                                print("\033[31mMasukkan input yang valid!\033[0m")
                     case "2":
                         while True:
                             pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi/Hapus barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
@@ -58,13 +59,13 @@ def Gudangnya(username, role):
                                                 while slesai==False:
                                                     namabaru=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
                                                     if  lain['Nama Barang']==namabaru:
-                                                        print("Nama barang yang sama persis ditemukan, masukkan yang lain!:")
+                                                        print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
                                                         continue
                                                     elif "|" in namabaru:
-                                                        print("Tidak boleh terdapat '|' dalam nama barang")
+                                                        print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
                                                         continue
                                                     elif len(namabaru)>22:
-                                                        print("Nama Barang tidak boleh melebihi 22 karakter!")
+                                                        print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
                                                         continue
                                                     else:
                                                         slesai=True
@@ -79,7 +80,7 @@ def Gudangnya(username, role):
                                         minimbaru=int(minimbaru)
                                         validasistok=KerjaDatabase.editbarang(ubah, namabaru,hargabaru,minimbaru)
                                         if validasistok=="Berubah":
-                                            print("Perubahan data berhasil!")
+                                            print("\033[32mPerubahan data berhasil!\033[0m")
                                             cekstok=KerjaDatabase.spilstok(role)
                                             for _, isikategori in cekstok.items():
                                                 for Aidi, detail in isikategori.items():
@@ -92,11 +93,11 @@ def Gudangnya(username, role):
                                                             status = "Aktif" if detail['Kondisi']==1 else "Nonaktif"
                                                             print(f"Status: {status}")
                                         elif validasistok=="NoPerubahan":
-                                            print("Tidak ada perubahan yang dilakukan!")
+                                            print("\033[33mTidak ada perubahan yang dilakukan!\033[0m")
                                         elif validasistok=="Belum":
-                                            print("ID stok yang anda masukkan tidak valid!!")
+                                            print("\033[31mID stok yang anda masukkan tidak valid!!\033[0m")
                                     except ValueError:
-                                        print("Masukkan angka yang valid!")
+                                        print("\033[31mMasukkan angka yang valid!\033[0m")
                                 case "2":
                                     cekstok=KerjaDatabase.spilstok(role)
                                     KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK RESTOK", True)
@@ -110,9 +111,9 @@ def Gudangnya(username, role):
                                     hasilrestok=KerjaDatabase.restokbarang(ubah, ditambah)
                                     match hasilrestok:
                                         case "Blum":
-                                            print("ID tidak ditemukan!")
+                                            print("\033[31mID tidak ditemukan!\033[0m")
                                         case "Udah":
-                                            print("Berhasil restock!")
+                                            print("\033[32mBerhasil restock!\033[0m")
                                 case "3":
                                     cekstok=KerjaDatabase.spilstok("ADMIN")
                                     tes=KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIKURANGI", True)
@@ -132,7 +133,7 @@ def Gudangnya(username, role):
                                                 alasan="rsk"
                                                 break
                                             case _:
-                                                print("Masukkan input yang valid!")
+                                                print("\033[31mMasukkan input yang valid!\033[0m")
                                     dikurang=input("Stoknya ingin dikurangi berapa?\n")
                                     while not dikurang.isdigit():
                                         dikurang=input("Hanya masukkan angka!\n")
@@ -140,11 +141,11 @@ def Gudangnya(username, role):
                                     hapushasil=KerjaDatabase.kurangibarang(ubah, dikurang,alasan)
                                     match hapushasil:
                                         case "Blum":
-                                            print("ID Barang tidak valid!")
+                                            print("\033[31mID Barang tidak valid!\033[0m")
                                         case"Gk cukup":
-                                            print("Stok tidak cukup!")
+                                            print("\033[31mStok tidak cukup!\033[0m")
                                         case "Dikurangi":
-                                            print("Barang berhasil dikurangi!")
+                                            print("\033[32mBarang berhasil dikurangi!\033[0m")
                                 case "4":
                                     KerjaDatabase.nambahbarang()
                                 case "5":
@@ -152,7 +153,7 @@ def Gudangnya(username, role):
                                         try:
                                             opsi4=int(input("Ingin menghapus atau memulihkan barang?\n1= Hapus\n2= Pulihkan\n0= Keluar\n\n"))
                                         except ValueError:
-                                            print("Masukkan angka")
+                                            print("\033[31mMasukkan angka\033[0m")
                                             continue
                                         match opsi4:
                                             case 1:
@@ -162,7 +163,7 @@ def Gudangnya(username, role):
                                             case 0:
                                                 break
                                             case _:
-                                                print("Masukkan antara angka 1, 2, atau 0!")
+                                                print("\033[31mMasukkan antara angka 1, 2, atau 0!\033[0m")
                                 case "0":
                                     break
                     case "999":
@@ -175,6 +176,6 @@ def Gudangnya(username, role):
                             KerjaDatabase.bersihkan_layar()
                             punyaadmin(username,role)
                         else:
-                            print("Input anda tidak valid!")
+                            print("\033[31mInput anda tidak valid!\033[0m")
                     case _:
-                        print("Input anda tidak valid!")
+                        print("\033[31mInput anda tidak valid!\033[0m")

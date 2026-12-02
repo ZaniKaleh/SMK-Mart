@@ -3,7 +3,7 @@ import msvcrt
 from pathlib import Path
 from datetime import datetime
 import random
-import os
+import os; os.system("")
 import hashlib
 import hmac
 import secrets
@@ -31,7 +31,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
     if not data:
         if bersihkan:
             bersihkan_layar()
-        print("Data tidak tersedia!")
+        print("\033[31mData tidak tersedia!\033[0m")
         return "0"
     halaman = 0
     total_halaman = (len(data) + ukuran_halaman - 1) // ukuran_halaman
@@ -41,7 +41,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
         bersihkan=True
         awal = halaman * ukuran_halaman
         akhir = awal + ukuran_halaman
-        print(judul + f" (Halaman {halaman + 1}/{total_halaman})")
+        print("\033[33m" + judul + f" (Halaman {halaman + 1}/{total_halaman})\033[0m")
         cetak_baris(data[awal:akhir])
         if total_halaman == 1:
             print(keterangan)
@@ -52,12 +52,12 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
             if halaman < total_halaman - 1:
                 halaman += 1
             else:
-                print("Sudah berada di halaman terakhir.")
+                print("\033[33mSudah berada di halaman terakhir.\033[0m")
         elif pilihan == "P":
             if halaman > 0:
                 halaman -= 1
             else:
-                print("Sudah berada di halaman pertama.")
+                print("\033[33mSudah berada di halaman pertama.\033[0m")
         elif pilihan == "0":
             if bersihkan:
                 pass
@@ -65,7 +65,7 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
         elif pilihan!="N" or pilihan!="P" or pilihan!="0" and pilihan.isalnum() or pilihan.isdigit():
             return pilihan
         else:
-            print("Input tidak valid. Gunakan N, P, 0, atau masukkan ID barang.")
+            print("\033[31mInput tidak valid. Gunakan N, P, 0, atau masukkan ID barang.\033[0m")
             bersihkan=False
 
 def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG", dengan_minimum=False,
@@ -425,7 +425,7 @@ def login(usernamecek, passwordcek):
 
         if detailuser['Username'] == usernamecek and cocok:
             if detailuser['Kondisi'] == "0":
-                print("Akun ini sedang dinonaktifkan!")
+                print("\033[31mAkun ini sedang dinonaktifkan!\033[0m")
                 break
 
             if password_lama:
@@ -516,7 +516,7 @@ def restokbarang(Aidinya, nambah):
     return hasil
 
 def hapusbarang():
-    print("\n== Nonaktifkan Barang ==")
+    print("\n\033[33m== Nonaktifkan Barang ==\033[0m")
     cekdata = spilstok("BIASA")
     tampilkan_barang(cekdata, "BIASA", "DAFTAR BARANG UNTUK DINONAKTIFKAN", True)
     semua = spilstok("ADMIN")
@@ -529,7 +529,7 @@ def hapusbarang():
                     for idi2, inilo in isina.items():
                         if idi2 == Aidibarang:
                             inilo['Kondisi'] = 0
-                            print(f"Barang {Aidibarang} berhasil dinonaktifkan!")
+                            print(f"\033[32mBarang {Aidibarang} berhasil dinonaktifkan!\033[0m")
                             ditemukan = True
                             break
                     if ditemukan:
@@ -538,7 +538,7 @@ def hapusbarang():
         if ditemukan:
             break
     if not ditemukan:
-        print("ID barang tidak ditemukan!")
+        print("\033[31mID barang tidak ditemukan!\033[0m")
     else:
         simpanstok(semua)
 def serch(Aidibarang, role):
@@ -550,7 +550,7 @@ def serch(Aidibarang, role):
                     if ditails['Kondisi']==0:
                         return "@#"
                     elif ditails['Kondisi']==1:
-                        print("\n>> Ditemukan!")
+                        print("\n\033[33m>> Ditemukan!\033[0m")
                         print(f"{'ID BARANG':<10} | {'NAMA BARANG':<30} | {'STOK':>10} | {'HARGA':>16}")
                         print("-"*75)
                         harga = f"Rp {ditails['Harga']:,.0f}".replace(",", ".")
@@ -560,7 +560,7 @@ def serch(Aidibarang, role):
                     if ditails['Kondisi']==0:
                         pass
                     elif ditails['Kondisi']==1:
-                        print("\n>> Ditemukan!")
+                        print("\n\033[33m>> Ditemukan!\033[0m")
                         print(f"{'ID BARANG':<10} | {'NAMA BARANG':<30} | {'STOK':>10} | {'HARGA':>16}")
                         print("-"*75)
                         harga = f"Rp {ditails['Harga']:,.0f}".replace(",", ".")
@@ -586,7 +586,7 @@ def transaksi(jumlahbeli, aidibrg):
                     ringkas=hitungharga(jumlahbeli, lain2['Harga'])
                     return ringkas, modal, rincian
                 else:
-                    print("Stok barang tidak cukup!")
+                    print("\033[31mStok barang tidak cukup!\033[0m")
                     return ringkas, 0, []
     return ringkas, 0, []
 
@@ -630,7 +630,7 @@ def strok(username, keranjang, total, uang, kembalian):
     khusus=w.strftime("%Y-%m-%d")
     bulan=w.strftime("%m")
     terjual=0
-    print("\n================= STRUK PEMBELIAN =================")
+    print("\n\033[33m================= STRUK PEMBELIAN =================\033[0m")
     print(f"Kasir : {username}")
     no = 1
     for isi in keranjang:
@@ -662,9 +662,9 @@ def strok(username, keranjang, total, uang, kembalian):
     laba(khusus, Kondisi="Tulis")
 
 def nambahbarang():
-    print("================================================")
-    print("             Penambahan Barang Baru")
-    print("================================================\n")
+    print("\033[33m================================================\033[0m")
+    print("\033[33m             Penambahan Barang Baru\033[0m")
+    print("\033[33m================================================\033[0m\n")
     cadang=cadangan()
 
     w=datetime.now()
@@ -677,33 +677,33 @@ def nambahbarang():
                     p = line.strip().split('|')
                     Sukiaman[p[0]] = p[1]
     except FileNotFoundError:
-        print("File Kategori.txt tidak ditemukan!")
+        print("\033[31mFile Kategori.txt tidak ditemukan!\033[0m")
         return
 
-    print("Kategori tersedia:")
+    print("\033[33mKategori tersedia:\033[0m")
     for k in Sukiaman:
         print(f"- {k.title()}")
 
-    print("- [Atau ketik 'BARU' untuk membuat kategori baru]")
+    print("\033[33m- [Atau ketik 'BARU' untuk membuat kategori baru]\033[0m")
 
     kat = input("\nMasukkan kategori barangmu (0 untuk kembali):\n").lower().strip()
 
     if kat == "baru":
         kat = input("Masukkan nama kategori baru (contoh: minuman):\n").lower()
         if kat in Sukiaman:
-            print("Kategori tersebut ternyata sudah terdaftar!")
+            print("\033[33mKategori tersebut ternyata sudah terdaftar!\033[0m")
             inisial = Sukiaman[kat]
         else:
             while True:
                 inisial = input(f"Masukkan inisial untuk {kat.title()} (contoh: MNM):\n").upper()
                 if inisial in Sukiaman.values():
-                    print("Inisial tersebut sudah digunakan! Gunakan inisial yang berbeda.")
+                    print("\033[31mInisial tersebut sudah digunakan! Gunakan inisial yang berbeda.\033[0m")
                 elif len(inisial) == 0:
-                    print("Inisial tidak boleh kosong!")
+                    print("\033[31mInisial tidak boleh kosong!\033[0m")
                 elif len(inisial)<3:
-                    print("Inisal tidak boleh kurang dari 3!")
+                    print("\033[31mInisal tidak boleh kurang dari 3!\033[0m")
                 elif len(inisial)>3:
-                    print("Inisial tidak boleh lebih dari 3!")
+                    print("\033[31mInisial tidak boleh lebih dari 3!\033[0m")
                 else:
                     break
 
@@ -711,11 +711,11 @@ def nambahbarang():
                 file_kat_append.write(f"{kat}|{inisial}\n")
 
             Sukiaman[kat] = inisial
-            print(f">> Kategori '{kat.title()}' berhasil disimpan!")
+            print(f"\033[32m>> Kategori '{kat.title()}' berhasil disimpan!\033[0m")
     elif kat=="0":
         return
     elif kat not in Sukiaman:
-        print("Kategori tidak valid/tidak terdaftar!")
+        print("\033[31mKategori tidak valid/tidak terdaftar!\033[0m")
         return
     else:
         inisial = Sukiaman[kat]
@@ -733,7 +733,7 @@ def nambahbarang():
                 pass
 
     eidi = f"{inisial}{maks_id + 1:03d}"
-    print(f"\nID Otomatis dibuat: {eidi}")
+    print(f"\n\033[33mID Otomatis dibuat: {eidi}\033[0m")
     nam=""
     slesai=False
     for _, isin in stok.items():
@@ -741,13 +741,13 @@ def nambahbarang():
                     while slesai==False:
                         nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
                         if  lain['Nama Barang']==nam:
-                            print("Nama barang yang sama persis ditemukan, masukkan yang lain!:")
+                            print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
                             continue
                         elif "|" in nam:
-                            print("Tidak boleh terdapat '|' dalam nama barang")
+                            print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
                             continue
                         elif len(nam)>22:
-                            print("Nama Barang tidak boleh melebihi 22 karakter!")
+                            print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
                             continue
                         else:
                             slesai=True
@@ -797,7 +797,7 @@ def nambahbarang():
     simpanhari(modal=iyakah)
     simpancadang(cadang)
     simpanstok(stok)
-    print(f"{nam} berhasil ditambahkan!")
+    print(f"\033[32m{nam} berhasil ditambahkan!\033[0m")
 
 def laporan(bulan):
     laporan_data = spillaporan()
@@ -806,7 +806,7 @@ def laporan(bulan):
         Jbarang=0
         barang=0
         total=0
-        print(f"\n==== LAPORAN PENJUALAN TANGGAL {bulan} ====")
+        print(f"\n\033[33m==== LAPORAN PENJUALAN TANGGAL {bulan} ====\033[0m")
         for transaksi in laporan_data[bulan]:
             print()
             print("-"*40)
@@ -836,7 +836,7 @@ def laporan(bulan):
         print(f"Jenis Barang Terjual: {Jbarang}")
         print("="*40)
     else:
-        print(f"Tidak ada data laporan penjualan untuk tanggal {bulan}.")
+        print(f"\033[31mTidak ada data laporan penjualan untuk tanggal {bulan}.\033[0m")
 
 def simpanlaba(tanggal, laba_kotor, laba_bersih, barang):
     with Labanya.open('a', encoding='utf-8') as file:
@@ -845,7 +845,7 @@ def simpanlaba(tanggal, laba_kotor, laba_bersih, barang):
 def laba(tanggal, Kondisi="",):
     laporan_data = spillaporan()
     if tanggal not in laporan_data:
-        print(f"Tidak ada data penjualan untuk tanggal {tanggal}.")
+        print(f"\033[31mTidak ada data penjualan untuk tanggal {tanggal}.\033[0m")
         return
 
     total_harga = 0
@@ -861,7 +861,7 @@ def laba(tanggal, Kondisi="",):
     laba_kotor = total_harga - total_modal
     laba_bersih = total_harga - total_modal
     if Kondisi=="Lihat":
-        print(f"\n=========== PERHITUNGAN LABA {tanggal} ============")
+        print(f"\n\033[33m=========== PERHITUNGAN LABA {tanggal} ============\033[0m")
         print(f"Total Modal       : Rp {total_modal:,.0f}".replace(",", "."))
         print(f"Total Harga       : Rp {total_harga:,.0f}".replace(",", "."))
         print(f"Laba Kotor        : Rp {laba_kotor:,.0f}".replace(",", "."))
@@ -871,7 +871,7 @@ def laba(tanggal, Kondisi="",):
         simpanlaba(tanggal, laba_kotor, laba_bersih, barang)
 
 def diaktifkan():
-    print("\n== Pulihkan Barang ==")
+    print("\n\033[33m== Pulihkan Barang ==\033[0m")
     cekdata = spilstok("EXC")
     tampilkan_barang(cekdata, "ADMIN", "DAFTAR BARANG UNTUK DIPULIHKAN", True)
     semua=spilstok("ADMIN")
@@ -884,13 +884,13 @@ def diaktifkan():
                     for brodi, brodit in brobar.items():
                         if Aidibarang == brodi:
                             brodit['Kondisi'] = 1
-                            print(f"Barang {Aidibarang} berhasil diaktifkan!")
+                            print(f"\033[32mBarang {Aidibarang} berhasil diaktifkan!\033[0m")
                             ditemukan = True
                 break
         if ditemukan:
             break
     if not ditemukan:
-        print("ID barang tidak ditemukan!")
+        print("\033[31mID barang tidak ditemukan!\033[0m")
     elif ditemukan:
         simpanstok(semua)
 
@@ -913,13 +913,13 @@ def diaktifkanuser():
                         file.writelines(f"{idu}|{deta['Username']}|{deta['Role']}|{deta['Password']}|{deta.get('Kondisi','0')}\n")
                 break
         if yaitu==False:
-            print("Aidi tidak ditemukan!")
+            print("\033[31mAidi tidak ditemukan!\033[0m")
         elif yaitu:
-            print("User berhasil dipulihkan!")
+            print("\033[32mUser berhasil dipulihkan!\033[0m")
 
 def hapususer():
     while True:
-        print("\n== Hapus User ==")
+        print("\n\033[33m== Hapus User ==\033[0m")
         aidi_hapus = input("Masukkan ID User yang akan dihapus\n0 untuk keluar\n").strip()
         if aidi_hapus=="0":
             return
@@ -935,9 +935,9 @@ def hapususer():
                 berhasil=True
                 break
         if berhasil==True:
-            print("User berhasil dihapus dari sistem!")
+            print("\033[32mUser berhasil dihapus dari sistem!\033[0m")
         elif berhasil==False:
-            print("ID User tidak ditemukan!")
+            print("\033[31mID User tidak ditemukan!\033[0m")
 def hitungbersih(idina, dibeli):
     cadang=cadangan()
     asli=spilstok("ADMIN")
@@ -1045,7 +1045,7 @@ def bukahari():
                     'Modal':mdl
                 })
     except FileNotFoundError:
-        print("File tidak ditemukan!")
+        print("\033[31mFile tidak ditemukan!\033[0m")
     return keluar
 
 def simpanhari(bersih=0, kotor=0, rusak=0, modal=0):
@@ -1171,7 +1171,7 @@ def hapuskeranjang(ygdihapus, IDdihapus, rincian):
             Stok.write_text(Stoklam, encoding='utf-8')
             Ditelstok.write_text(Cadlam, encoding='utf-8')
         except OSError:
-            print("Peringatan: Gagal memulihkan file stok!")
+            print("\033[31mPeringatan: Gagal memulihkan file stok!\033[0m")
         return False
     rincian[:] = rincianbaru
     return True
@@ -1199,13 +1199,13 @@ def edituser(idi):
     daftar0=spiluser("Uni")
     for aidi,ini in daftar0.items():
         if aidi==idi:
-            print("ID User ditemukan!")
+            print("\033[32mID User ditemukan!\033[0m")
             mP=Pewe("\nMasukkan Password akun tujuan untuk memverifikasi bahwa ini memang Anda atau Anda memang diminta mengganti!\n").strip()
             vf=cekdulu(idi, mP)
             if vf=="Aman":
                 pass
             elif vf=="":
-                print("Maaf, Password tidak diterima.")
+                print("\033[31mMaaf, Password tidak diterima.\033[0m")
             if vf=="Aman":
                 while True:
                     daftar=spiluser('Uni')
@@ -1222,7 +1222,7 @@ def edituser(idi):
                                         uname1=input("Username tidak boleh berisi '|'\n")
                                 for id_u, itu1 in daftar.items():
                                     if itu1['Username']==uname1 and id_u!=aidi:
-                                        print("Username tersebut telah digunakan!")
+                                        print("\033[31mUsername tersebut telah digunakan!\033[0m")
                                         uAman=False
                                         break
                                 if uAman:
@@ -1236,7 +1236,7 @@ def edituser(idi):
                                     with User.open('w',encoding='utf-8') as file:
                                         for id_u, det in daftar.items():
                                             file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
-                                    print("Perubahan Username disimpan!")
+                                    print("\033[32mPerubahan Username disimpan!\033[0m")
                                     break
                         case "2":
                             while True:
@@ -1256,7 +1256,7 @@ def edituser(idi):
                                 with User.open('w',encoding='utf-8') as file:
                                     for id_u, det in daftar.items():
                                         file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
-                                print("Perubahan Password disimpan!")
+                                print("\033[32mPerubahan Password disimpan!\033[0m")
                                 break
 
                         case "3":
@@ -1274,7 +1274,7 @@ def edituser(idi):
                                         uAman=True
                                         break
                                     case _:
-                                        print("Masukkan salah satu yang tepat!")
+                                        print("\033[31mMasukkan salah satu yang tepat!\033[0m")
                             if uAman:
                                 daftar[aidi] = {
                                     "Username": ini['Username'],
@@ -1286,12 +1286,12 @@ def edituser(idi):
                                 with User.open('w',encoding='utf-8') as file:
                                     for id_u, det in daftar.items():
                                         file.writelines(f"{id_u}|{det['Username']}|{det['Role']}|{det['Password']}|{det.get('Kondisi', '1')}\n")
-                                print("Perubahan Role disimpan!")
+                                print("\033[32mPerubahan Role disimpan!\033[0m")
                                 break
                         case "0":
                             return
                         case _:
-                            print("Masukkan input yang valid!")
+                            print("\033[31mMasukkan input yang valid!\033[0m")
 
 def cekdulu(idicek, passwordcek):
     loginkan = spiluser("Uni")
@@ -1305,7 +1305,7 @@ def cekdulu(idicek, passwordcek):
         if aidi == idicek and cocok:
             if detailuser['Kondisi'] == "0":
                 while True:
-                    print("Akun ini sedang dinonaktifkan, ingin tetap lanjut? (Y/n)")
+                    print("\033[33mAkun ini sedang dinonaktifkan, ingin tetap lanjut? (Y/n)\033[0m")
                     jawab=input().strip().upper()
                     if jawab=="Y" or "":
                         kondisilogin="Aman"
@@ -1313,7 +1313,7 @@ def cekdulu(idicek, passwordcek):
                     elif jawab=="N":
                         break
                     else:
-                        print("Masukkan input yang valid!")
+                        print("\033[31mMasukkan input yang valid!\033[0m")
             else:
                 kondisilogin="Aman"
             break
@@ -1334,7 +1334,7 @@ def miriplaba(awal, akhir):
             smuakotor+=iyakah['Laba Kotor']
             smuarugi+=iyakah['Rugi Rusak']
             smuamodal+=iyakah['Modal']
-    print(f"\n=========== RINGKASAN LABA {awal} s.d. {akhir} ===========")
+    print(f"\n\033[33m=========== RINGKASAN LABA {awal} s.d. {akhir} ===========\033[0m")
     print(f"Total Modal       : Rp {smuamodal:,.0f}".replace(",", "."))
     print(f"Total Laba Kotor : Rp {smuakotor:,.0f}".replace(",", "."))
     print(f"Total Rugi Rusak  : Rp {smuarugi:,.0f}".replace(",", "."))

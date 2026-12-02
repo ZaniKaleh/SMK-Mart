@@ -1,4 +1,7 @@
 import sys
+import os
+
+from KerjaDatabase import bersihkan_layar; os.system("")
 
 def punyaadmin(username, role):
     import Gudang
@@ -7,7 +10,7 @@ def punyaadmin(username, role):
     import Main
 
     while True:
-                print("\n---------Selamat Datang di Kontrol Admin---------")
+                print("\n\033[33m---------Selamat Datang di Kontrol Admin---------\033[0m")
                 print("Tugas apa yang ingin dilakukan?")
                 print("1    : Manajemen User")
                 print("2    : Buat laporan Penjualan")
@@ -24,7 +27,7 @@ def punyaadmin(username, role):
                             daftaruser=KerjaDatabase.spiluser("Pos")
                             if pilih == "1":
                                 if len(daftaruser)<=0:
-                                    print("Tidak terdapat User!")
+                                    print("\033[31mTidak terdapat User!\033[0m")
                                 else:
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                 print("="*67+"\n")
@@ -32,7 +35,7 @@ def punyaadmin(username, role):
                                 KerjaDatabase.tambahuser()
                             elif pilih== "3":
                                 if len(daftaruser)<=0:
-                                    print("Tidak terdapat User!")
+                                    print("\033[31mTidak terdapat User!\033[0m")
                                 else:
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                 KerjaDatabase.hapususer()
@@ -40,7 +43,7 @@ def punyaadmin(username, role):
                                 KerjaDatabase.diaktifkanuser()
                             elif pilih=="5":
                                 if len(daftaruser)<=0:
-                                    print("Tidak terdapat User!")
+                                    print("\033[31mTidak terdapat User!\033[0m")
                                 else:
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                     Nahidi=input("Masukkan ID User yang ingin Anda edit!\n")
@@ -50,7 +53,7 @@ def punyaadmin(username, role):
                             elif pilih=="0":
                                 break
                             else:
-                                print("Input tidak valid!")
+                                print("\033[31mInput tidak valid!\033[0m")
                     case "2":
                             tahun = input("Masukkan tahun (contoh: 2026):\n").strip()
                             while not tahun.isdigit():
@@ -74,12 +77,14 @@ def punyaadmin(username, role):
                                     tgl_cari = f"{tahun}-{bulan:02d}-{tanggal:02d}"
                                     KerjaDatabase.laporan(tgl_cari)
                                 else:
-                                    print("Tanggal tidak valid untuk bulan/tahun tersebut!")
+                                    print("\033[31mTanggal tidak valid untuk bulan/tahun tersebut!\033[0m")
                             else:
-                                print("Bulan tidak valid! Masukkan angka 1-12.")
+                                print("\033[31mBulan tidak valid! Masukkan angka 1-12.\033[0m")
                     case "3":
+                        KerjaDatabase.bersihkan_layar()
                         Gudang.Gudangnya(username,role)
                     case "4":
+                        KerjaDatabase.bersihkan_layar()
                         Kasir.Kasirnya(role, username)
                     case "5":
                         while True:
@@ -87,7 +92,7 @@ def punyaadmin(username, role):
                             if tipe=="1" or tipe=="2":
                                 break
                             else:
-                                print("Input tidak Valid!")
+                                print("\033[31mInput tidak Valid!\033[0m")
                         match tipe:
                             case "1":
                                 tahun = input("Masukkan tahun (contoh: 2026):\n").strip()
@@ -110,9 +115,9 @@ def punyaadmin(username, role):
                                         tgl_cari = f"{tahun}-{bulan:02d}-{tanggal:02d}"
                                         KerjaDatabase.laba(tgl_cari, Kondisi="Lihat")
                                     else:
-                                        print("Tanggal tidak valid untuk bulan/tahun tersebut!")
+                                        print("\033[31mTanggal tidak valid untuk bulan/tahun tersebut!\033[0m")
                                 else:
-                                    print("Bulan tidak valid! Masukkan angka 1-12.")
+                                    print("\033[31mBulan tidak valid! Masukkan angka 1-12.\033[0m")
                             case "2":
                                 tandaTA=False
                                 tandabA=False
@@ -164,11 +169,12 @@ def punyaadmin(username, role):
                                             tgl_cari = f"{tahunA}-{bulanA:02d}-{tanggalA:02d}"
                                             break
                                         else:
-                                            print("Tanggal tidak valid untuk bulan/tahun tersebut!")
-                                            tandatA=True
+                                            print("\033[31mTanggal tidak valid untuk bulan/tahun tersebut!\033[0m")
+                                            tandaTA=True
+                                            tandabA=True
                                     else:
-                                        print("Bulan tidak valid! Masukkan angka 1-12.")
-                                        tandabA=True
+                                        print("\033[31mBulan tidak valid! Masukkan angka 1-12.\033[0m")
+                                        tandaTA=True
                                 while True:
                                     if tandaTK:
                                         tahun = input(f"Masukkan tahun akhir ({tTK}):\n")
@@ -208,11 +214,12 @@ def punyaadmin(username, role):
                                             KerjaDatabase.miriplaba(tgl_cari, tgl_akhir)
                                             break
                                         else:
-                                            print("Tanggal tidak valid untuk bulan/tahun tersebut!")
-                                            tandatK=True
+                                            print("\033[31mTanggal tidak valid untuk bulan/tahun tersebut!\033[0m")
+                                            tandaTK=True
+                                            tandabK=True
                                     else:
-                                        print("Bulan tidak valid! Masukkan angka 1-12.")
-                                        tandabK=True
+                                        print("\033[31mBulan tidak valid! Masukkan angka 1-12.\033[0m")
+                                        tandaTK=True
 
                     case "999":
                         KerjaDatabase.bersihkan_layar()
@@ -220,4 +227,4 @@ def punyaadmin(username, role):
                     case "0":
                         sys.exit()
                     case _:
-                        print("Input tidak valid!")
+                        print("\033[31mInput tidak valid!\033[0m")

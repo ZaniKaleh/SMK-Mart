@@ -4,14 +4,15 @@ import Admin
 import Gudang
 import Kasir
 import KerjaDatabase
+import os;os.system("")
 
 
 def Login():
     gagal=0
     batas=5
-    print("===========================================================================")
-    print("                       Selamat Datang di SMK MART              ")
-    print("===========================================================================")
+    print("\033[33m===========================================================================\033[0m")
+    print("                         Selamat Datang di SMK MART              ")
+    print("\033[33m===========================================================================\033[0m")
     while True:
         print("\nMasukkan Username Anda:\n")
         username=input()
@@ -27,13 +28,13 @@ def Login():
             KerjaDatabase.bersihkan_layar()
             Gudang.Gudangnya(username, "PENGELOLA GUDANG")
         else:
-            print("Username, Password, atau Role Anda tidak valid!")
+            print("\033[31mUsername, Password, atau Role Anda tidak valid!\033[0m")
             gagal+=1
             if gagal==batas:
-                print("\nTerlalu banyak percobaan gagal! Anda dikeluarkan dari program")
+                print("\n\033[91mTerlalu banyak percobaan gagal! Anda dikeluarkan dari program\033[0m")
                 sys.exit()
             else:
-                print(f"Kesempatan login tersisa {batas-gagal} kali lagi!")
+                print(f"Kesempatan login tersisa \033[31m{batas-gagal}\033[0m kali lagi!")
 
 if __name__ == "__main__":
     Login()

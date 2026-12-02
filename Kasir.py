@@ -1,7 +1,7 @@
 from ast import While
 from pprint import PrettyPrinter
 import sys
-
+import os;os.system("")
 from KerjaDatabase import simpanhari
 
 
@@ -13,7 +13,7 @@ def Kasirnya(role,username):
     Viaipi=False
     lagi=""
 
-    print("\n---------Selamat Datang di Bagian Kasir---------")
+    print("\n\033[33m---------Selamat Datang di Bagian Kasir---------\033[0m")
 
     selesai_belanja = False
     while not selesai_belanja:
@@ -21,7 +21,7 @@ def Kasirnya(role,username):
         keranjang = []
         total = 0
         temu=False
-        print("\nOpsi Kasir:")
+        print("\n\033[33mOpsi Kasir:\033[0m")
         print("1    : Cari/Lihat Barang")
         print("2    : Jual Barang (Masukkan ID)")
         print("999  : Kembali ke Login")
@@ -48,7 +48,7 @@ def Kasirnya(role,username):
                     if hasil_cari:
                         KerjaDatabase.tampilkan_barang(hasil_cari, role, "HASIL PENCARIAN BARANG")
                     else:
-                        print("Barang tidak ditemukan!")
+                        print("\033[31mBarang tidak ditemukan!\033[0m")
         elif opsi == "2":
             Belilagi=True
             inilah=KerjaDatabase.spilstok("KASIR")
@@ -75,21 +75,21 @@ def Kasirnya(role,username):
                     beli=1
                     akhir,_,rincian=KerjaDatabase.transaksi(beli,hasilbeli)
                     if akhir == 0:
-                        print("Pembelian gagal! Stok kurang atau ID tidak valid.")
+                        print("\033[31mPembelian gagal! Stok kurang atau ID tidak valid.\033[0m")
                     else:
                         keranjang=KerjaDatabase.keranjangnya(hasilbeli, keranjang, beli, akhir,rincian)
                         total += akhir
-                        print(f"\nBarang ditambahkan ke keranjang. Subtotal item ini: Rp {akhir:,.0f}".replace(",", "."))
+                        print(f"\033[32m\nBarang ditambahkan ke keranjang. Subtotal item ini: Rp {akhir:,.0f}\033[0m".replace(",", "."))
                         while True:
                             print(f"Total sementara: Rp {total:,.0f}".replace(",", "."))
                             if len(keranjang)>0:
-                                print("\n--- Isi Keranjang Sementara ---")
+                                print("\n\033[33m--- Isi Keranjang Sementara ---\033[0m")
                                 for isi in keranjang:
                                     for idb, detail in isi.items():
                                         print(f"[{idb}] {detail['Nama Barang']} | Jumlah: {detail['Jumlah dibeli']} | Harga: Rp {detail['Harga']:,.0f}".replace(",", "."))
                                 print(f"Total sementara: Rp {total:,.0f}".replace(",", "."))
                             elif len(keranjang)<=0:
-                                print("\nKeranjang saat ini sedang kosong!")
+                                print("\n\033[31mKeranjang saat ini sedang kosong!\033[0m")
                             lagi = input(
                                 "Apakah pelanggan ingin membeli lagi?\n1= Ya\n2= Tidak\n3= Hapus Barang di keranjang\n"
                             )
@@ -100,7 +100,7 @@ def Kasirnya(role,username):
                                 break
                             elif lagi== "3":
                                 if len(keranjang)==0:
-                                    print("Keranjang saat ini sedang kosong!")
+                                    print("\033[31mKeranjang saat ini sedang kosong!\033[0m")
                                 else:
                                     idkeranjang=input("Masukkan ID barang di keranjang yang ingin dihapus!\n")
                                     for isi in keranjang:
@@ -119,15 +119,15 @@ def Kasirnya(role,username):
                                                         detail['Harga']-=detail['Harga Satuan']*jumlahdikurangi
                                                         if detail['Jumlah dibeli']==0:
                                                             keranjang.remove(isi)
-                                                        print("Berhasil menghapus barang dari keranjang!")
+                                                        print("\033[32mBerhasil menghapus barang dari keranjang!\033[0m")
                                                     elif hasilkeranjang==False:
-                                                        print("Gagal menghapus!")
+                                                        print("\033[31mGagal menghapus!\033[0m")
                                                 elif jumlahdikurangi>detail['Jumlah dibeli']:
-                                                    print("Jumlah yang dikurangi melebihi jumlah di keranjang!")
+                                                    print("\033[31mJumlah yang dikurangi melebihi jumlah di keranjang!\033[0m")
                                             if temu:
                                                 break
                                     if not temu:
-                                        print("Tidak terdapat barang dengan ID terebut di keranjangmu!")
+                                        print("\033[31mTidak terdapat barang dengan ID terebut di keranjangmu!\033[0m")
                             elif lagi.isdigit():
                                 amna=False
                                 for _, kan in inilah.items():
@@ -141,36 +141,36 @@ def Kasirnya(role,username):
                                     Viaipi=True
                                     break
                                 else:
-                                    print("Input tidak valid!")
+                                    print("\033[31mInput tidak valid!\033[0m")
                             else:
-                                print("Input tidak valid!")
+                                print("\033[31mInput tidak valid!\033[0m")
                 elif hasilbeli == idygy:
                     while True:
                         try:
                             beli = int(input("Masukkan jumlah barang yang dibeli!\n"))
                         except ValueError:
-                            print("Harap masukkan angka!")
+                            print("\033[31mHarap masukkan angka!\033[0m")
                             continue
                         break
 
                     if beli > 0:
                         akhir,_,rincian=KerjaDatabase.transaksi(beli, hasilbeli)
                         if akhir == 0:
-                            print("Pembelian gagal! Stok kurang atau ID tidak valid.")
+                            print("\033[31mPembelian gagal! Stok kurang atau ID tidak valid.\033[0m")
                         else:
                             keranjang=KerjaDatabase.keranjangnya(idygy, keranjang, beli, akhir,rincian)
                             total += akhir
-                            print(f"\nBarang ditambahkan ke keranjang. Subtotal item ini: Rp {akhir:,.0f}".replace(",", "."))
+                            print(f"\033[32m\nBarang ditambahkan ke keranjang. Subtotal item ini: Rp {akhir:,.0f}\033[0m".replace(",", "."))
                             while True:
                                 print(f"Total sementara: Rp {total:,.0f}".replace(",", "."))
                                 if len(keranjang)>0:
-                                    print("\n--- Isi Keranjang Sementara ---")
+                                    print("\n\033[33m--- Isi Keranjang Sementara ---\033[0m")
                                     for isi in keranjang:
                                         for idb, detail in isi.items():
                                             print(f"[{idb}] {detail['Nama Barang']} | Jumlah: {detail['Jumlah dibeli']} | Harga: Rp {detail['Harga']:,.0f}".replace(",", "."))
                                     print(f"Total sementara: Rp {total:,.0f}".replace(",", "."))
                                 elif len(keranjang)<=0:
-                                    print("\nKeranjang saat ini sedang kosong!")
+                                    print("\n\033[31mKeranjang saat ini sedang kosong!\033[0m")
                                 lagi = input(
                                     "Apakah pelanggan ingin membeli lagi?\n1= Ya\n2= Tidak\n3= Hapus Barang di keranjang\n"
                                 )
@@ -182,7 +182,7 @@ def Kasirnya(role,username):
                                         break
                                     case "3":
                                         if len(keranjang)==0:
-                                            print("Keranjang saat ini sedang kosong!")
+                                            print("\033[31mKeranjang saat ini sedang kosong!\033[0m")
                                         else:
                                             idkeranjang=input("Masukkan ID barang di keranjang yang ingin dihapus!\n")
                                             for isi in keranjang:
@@ -191,7 +191,7 @@ def Kasirnya(role,username):
                                                         temu=True
                                                         jumlahdikurangi=input("Berapa jumlah yang ingin dikurangi?\n")
                                                         while not jumlahdikurangi.isdigit():
-                                                            jumlahdikurangi=input("Masukkan angka yang valid!")
+                                                            jumlahdikurangi=input("\033[31mMasukkan angka yang valid!\033[0m")
                                                         jumlahdikurangi=int(jumlahdikurangi)
                                                         if 0< jumlahdikurangi<=detail['Jumlah dibeli']:
                                                             hasilkeranjang=KerjaDatabase.hapuskeranjang(jumlahdikurangi, idkeranjang, detail['Rincian'])
@@ -201,24 +201,24 @@ def Kasirnya(role,username):
                                                                 detail['Harga']-=detail['Harga Satuan']*jumlahdikurangi
                                                                 if detail['Jumlah dibeli']==0:
                                                                     keranjang.remove(isi)
-                                                                print("Berhasil menghapus barang dari keranjang!")
+                                                                print("\033[32mBerhasil menghapus barang dari keranjang!\033[0m")
                                                             elif hasilkeranjang==False:
-                                                                print("Gagal menghapus!")
+                                                                print("\033[31mGagal menghapus!\033[0m")
                                                         elif jumlahdikurangi>detail['Jumlah dibeli']:
-                                                            print("Jumlah yang dikurangi melebihi jumlah di keranjang!")
+                                                            print("\033[31mJumlah yang dikurangi melebihi jumlah di keranjang!\033[0m")
                                                     if temu:
                                                         break
                                             if not temu:
-                                                print("Tidak terdapat barang dengan ID terebut di keranjangmu!")
+                                                print("\033[31mTidak terdapat barang dengan ID terebut di keranjangmu!\033[0m")
 
                                     case _:
-                                        print("Input tidak valid!")
+                                        print("\033[31mInput tidak valid!\033[0m")
                     else:
-                        print("Jumlah barang harus lebih dari 0!")
+                        print("\033[31mJumlah barang harus lebih dari 0!\033[0m")
                 elif hasilbeli=="@#":
-                    print("ID Barang ini sedang nonaktif!")
+                    print("\033[31mID Barang ini sedang nonaktif!\033[0m")
                 elif hasilbeli=="#$":
-                    print("ID barang yang anda masukkan tidak terdaftar!")
+                    print("\033[31mID barang yang anda masukkan tidak terdaftar!\033[0m")
                 if Belilagi==False:
                     break
 
@@ -231,26 +231,26 @@ def Kasirnya(role,username):
             KerjaDatabase.bersihkan_layar()
             punyaadmin(username,role)
         else:
-            print("Opsi tidak valid!")
+            print("\033[31mOpsi tidak valid!\033[0m")
         if len(keranjang) > 0:
-            print("\n================ PEMBAYARAN ================")
+            print("\n\033[33m================ PEMBAYARAN ================\033[0m")
             print(f"Total Belanja yang harus dibayar : Rp {total:,.0f}".replace(",", "."))
             while True:
                 try:
                     uang_pembeli = int(input("Masukkan jumlah uang tunai pembeli : Rp "))
                     if uang_pembeli < total:
                         kurang = total - uang_pembeli
-                        print(f"Maaf, uang pembeli kurang Rp {kurang:,.0f}".replace(",", "."))
+                        print(f"\033[31mMaaf, uang pembeli kurang Rp {kurang:,.0f}\033[0m".replace(",", "."))
                     elif uang_pembeli==total:
-                        print("Uang pembeli pas!")
+                        print("\033[32mUang pembeli pas!\033[0m")
                         kembalian=0
                         break
                     else:
                         kembalian = uang_pembeli - total
-                        print(f"Kembalian yang harus diberikan   : Rp {kembalian:,.0f}".replace(",", "."))
+                        print(f"Kembalian yang harus diberikan   : Rp \033[33m{kembalian:,.0f}\033[0m".replace(",", "."))
                         break
                 except ValueError:
-                    print("Harap masukkan angka nominal uang yang valid!")
+                    print("\033[31mHarap masukkan angka nominal uang yang valid!\033[0m")
 
             KerjaDatabase.strok(username, keranjang, total, uang_pembeli, kembalian)
             modal = 0
@@ -271,7 +271,7 @@ def Kasirnya(role,username):
                         selesai_belanja=True
                         break
                     case _:
-                        print("Masukkan input yang valid!")
+                        print("\033[31mMasukkan input yang valid!\033[0m")
             if selesai_belanja==True:
                 break
             else:
