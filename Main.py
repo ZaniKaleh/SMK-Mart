@@ -7,7 +7,7 @@ import KerjaDatabase
 import os;os.system("")
 
 
-def Login():
+def Login(tanda=False):
     gagal=0
     batas=5
     KerjaDatabase.bersihkan_layar()
@@ -15,9 +15,15 @@ def Login():
     print("                         Selamat Datang di SMK MART              ")
     print("\033[33m===========================================================================\033[0m")
     while True:
-        print("\nMasukkan Username Anda:\n")
-        username=input()
-        password = KerjaDatabase.Pewe("\nMasukkan Password Anda\n")
+        if tanda:
+            username="Admin"
+        else:
+            print("\nMasukkan Username Anda:\n")
+            username=input()
+        if tanda:
+            password="Admin"
+        else:
+            password = KerjaDatabase.Pewe("\nMasukkan Password Anda\n")
         validasiuser=KerjaDatabase.login(username,password)
         if validasiuser =="YaAdmin" :
             KerjaDatabase.bersihkan_layar()
@@ -38,4 +44,11 @@ def Login():
                 print(f"Kesempatan login tersisa \033[31m{batas-gagal}\033[0m kali lagi!")
 
 if __name__ == "__main__":
-    Login()
+    ketiga=False
+    pertama=KerjaDatabase.frstrun()
+    kedua=KerjaDatabase.secrun()
+    KerjaDatabase.startup()
+    if pertama and kedua:
+        ketiga=True
+        KerjaDatabase.tulisflag()
+    Login(ketiga)

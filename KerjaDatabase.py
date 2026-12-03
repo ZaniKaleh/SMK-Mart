@@ -4,7 +4,9 @@ from pathlib import Path
 from datetime import date, datetime
 import random
 import os
-from shutil import register_unpack_format; os.system("")
+import ctypes
+from shutil import register_unpack_format
+from stat import FILE_ATTRIBUTE_COMPRESSED, FILE_ATTRIBUTE_HIDDEN; os.system("")
 import hashlib
 import hmac
 import secrets
@@ -17,6 +19,7 @@ Kategori=Basenya/"Kategori.txt"
 Ditelstok=Basenya/"Ditelstok.txt"
 Labanya=Basenya/"Laba.txt"
 Labahari=Basenya/"Labahari.txt"
+Scrt=Basenya/".system"
 
 RESET       = '\033[0m'   # Reset semua
 BOLD        = '\033[1m'   # Tebal
@@ -67,9 +70,32 @@ BG_BRIGHT_CYAN    = '\033[106m'
 BG_BRIGHT_WHITE   = '\033[107m'
 UKURAN_HALAMAN = 10
 
+def frstrun():
+    return not Scrt.exists()
+def tulisflag():
+    Scrt.write_text("1\n", encoding="utf-8")
+def secrun():
+    return not any(Basenya.glob("*.txt"))
 def bersihkan_layar():
     os.system("cls" if os.name == "nt" else "clear")
-
+    if os.name=="nt":
+        FILE_ATTRIBUTE_HIDDEN =0x02
+        ctypes.windll.kernel32.SetFileAttributesW(str(Scrt), FILE_ATTRIBUTE_HIDDEN)
+def startup():
+    Basenya.mkdir(parents=True, exist_ok=True)
+    daftarfile={
+        User:f"100001|Admin|ADMIN|{hashPewe('Admin')}|1\n",
+        Stok:"",
+        Ditelstok:"",
+        Kategori:"",
+        Labanya:"",
+        Labahari:"",
+        Laporannya:"",
+    }
+    for path, ni in daftarfile.items():
+        if path.exists():
+            continue
+        path.write_text(ni, encoding='utf-8')
 def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
                       ukuran_halaman=UKURAN_HALAMAN,
                       keterangan="0 = Keluar",
