@@ -53,7 +53,7 @@ def Kasirnya(role,username):
             Belilagi=True
             inilah=KerjaDatabase.spilstok("KASIR")
             id_dari_halaman = KerjaDatabase.tampilkan_barang(
-                inilah, role, "DAFTAR BARANG UNTUK PENJUALAN", True,
+                inilah, role, "DAFTAR BARANG UNTUK PENJUALAN",
                 pilihan_langsung=True,
                 keterangan="0 = Keluar ke menu kasir"
             )
