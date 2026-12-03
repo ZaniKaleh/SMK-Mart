@@ -1,7 +1,7 @@
 from io import BufferedReader
 import msvcrt
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
 import random
 import os
 from shutil import register_unpack_format; os.system("")
@@ -18,6 +18,53 @@ Ditelstok=Basenya/"Ditelstok.txt"
 Labanya=Basenya/"Laba.txt"
 Labahari=Basenya/"Labahari.txt"
 
+RESET       = '\033[0m'   # Reset semua
+BOLD        = '\033[1m'   # Tebal
+DIM         = '\033[2m'   # Redup
+ITALIC      = '\033[3m'   # Miring
+UNDERLINE   = '\033[4m'   # Garis bawah
+BLINK       = '\033[5m'   # Berkedip
+REVERSE     = '\033[7m'   # Inversi (tukar fg/bg)
+CONCEAL     = '\033[8m'   # Sembunyikan teks
+STRIKE      = '\033[9m'   # Coret
+# Standar
+BLACK         = '\033[30m'
+RED           = '\033[31m'
+GREEN         = '\033[32m'
+YELLOW        = '\033[33m'
+BLUE          = '\033[34m'
+MAGENTA       = '\033[35m'
+CYAN          = '\033[36m'
+WHITE         = '\033[37m'
+
+# Bright
+BRIGHT_BLACK   = '\033[90m'   # Gray
+BRIGHT_RED     = '\033[91m'
+BRIGHT_GREEN   = '\033[92m'
+BRIGHT_YELLOW  = '\033[93m'
+BRIGHT_BLUE    = '\033[94m'
+BRIGHT_MAGENTA = '\033[95m'
+BRIGHT_CYAN    = '\033[96m'
+BRIGHT_WHITE   = '\033[97m'
+# Standar
+BG_BLACK         = '\033[40m'
+BG_RED           = '\033[41m'
+BG_GREEN         = '\033[42m'
+BG_YELLOW        = '\033[43m'
+BG_BLUE          = '\033[44m'
+BG_MAGENTA       = '\033[45m'
+BG_CYAN          = '\033[46m'
+BG_WHITE         = '\033[47m'
+
+# Bright
+BG_BRIGHT_BLACK   = '\033[100m'
+BG_BRIGHT_RED     = '\033[101m'
+BG_BRIGHT_GREEN   = '\033[102m'
+BG_BRIGHT_YELLOW  = '\033[103m'
+BG_BRIGHT_BLUE    = '\033[104m'
+BG_BRIGHT_MAGENTA = '\033[105m'
+BG_BRIGHT_CYAN    = '\033[106m'
+BG_BRIGHT_WHITE   = '\033[107m'
 UKURAN_HALAMAN = 10
 
 def bersihkan_layar():
@@ -69,27 +116,37 @@ def tampilkan_halaman(data, cetak_baris, judul="DAFTAR DATA",
             print("\033[31mInput tidak valid. Gunakan N, P, 0, atau masukkan ID barang.\033[0m")
             bersihkan=False
 
-def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG", dengan_minimum=False,
+def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG",
                      pilihan_langsung=False, keterangan="0 = Keluar"):
+    tanggal=datetime.now().date()
     items = []
     for kategori, isi in data.items():
         for aidi, detail in isi.items():
             items.append((kategori, aidi, detail))
     def cetak(baris):
-        if dengan_minimum:
-            print(f"{'ID BARANG':<10} | {'NAMA BARANG':<30} | {'STOK':>10} | {'HARGA':>16} | {'STOK MIN':>10} | {'STATUS':<10}")
-            print("-" * 101)
-        else:
-            print(f"{'ID BARANG':<10} | {'NAMA BARANG':<30} | {'STOK':>10} | {'HARGA':>16} | {'STATUS':<10}")
-            print("-" * 88)
+        cadang=cadangan()
+        print(f"{'ID BARANG':<10} | {'NAMA BARANG':<30} | {'STOK':>10} | {'HARGA':>16} | {'STOK MIN':>10} | {'STATUS':<10}")
+        print("-" * 101)
         for _, aidi, detail in baris:
             harga = f"Rp {detail['Harga']:,.0f}".replace(",", ".")
             status = "Aktif" if detail['Kondisi'] == 1 else "Nonaktif"
-            if dengan_minimum:
-                print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {detail['Stok']:>6} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
-            else:
-                print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {detail['Stok']:>6} pcs | {harga:>16} | {status if role == 'ADMIN' else '':<10}")
-        print("=" * (101 if dengan_minimum else 88))
+            sbntr=detail['Stok Minimum']+3
+            sbntr1=sbntr+detail['Stok Minimum']
+            if sbntr==detail['Stok']:
+                print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {RED}{detail['Stok']:>6}{RESET} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
+            elif sbntr<detail['Stok']<sbntr1:
+                print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {YELLOW}{detail['Stok']:>6}{RESET} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
+            elif sbntr1<detail['Stok']:
+                print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {GREEN}{detail['Stok']:>6}{RESET} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
+            for ni in cadang:
+                if ni['ID']==aidi and ni['Kedaluwarsa']!="-" and ni['Ditambah']>0:
+                    kedal=datetime.strptime(ni['Kedaluwarsa'], "%Y-%m-%d").date()
+                    tinggal=(kedal-tanggal).days
+                    if tinggal>0 and tinggal<=30:
+                        print(f"    {RED}{ni['Ditambah']}{RESET} dari stok akan kedaluwarsa dalam {RED}{tinggal}{RESET} hari lagi, {RED}SEGERA KELUARKAN DARI STOK!{RESET}")
+                    elif tinggal<=0:
+                        print(f"    {RED}{ni['Ditambah']}{RESET} dari stok sudah kedaluwarsa, {RED}{BOLD}SEGERA KELUARKAN DARI STOK!{RESET}")
+        print("=" * 101)
     return tampilkan_halaman(items, cetak, judul,
                              pilihan_langsung=pilihan_langsung,
                              keterangan=keterangan)
@@ -510,9 +567,13 @@ def restokbarang(Aidinya, nambah):
                 if kdl!="-":
                     kdl=input("Masukkan tanggal kedarluwarsa barang\n").strip()
                     hasil=tanggalcoy(kdl)
-                    while hasil==False:
-                        kdl=input("Masukkan tanggal kedarluwarsa yang valid!\n").strip()
-                        hasil=tanggalcoy(kdl)
+                    while hasil is not True:
+                        if hasil=="!valid":
+                            kdl=input("Masukkan tanggal kedarluwarsa yang valid!\n").strip()
+                        elif hasil=="lewat":
+                            kdl=input("Tanggal yang Anda masukkan sudah lewat!\n").strip()
+                        if hasil is not True:
+                            hasil=tanggalcoy(kdl)
                 simpanstok(datanya)
                 cadang.append({
                     'ID':Aidinya,
@@ -534,7 +595,7 @@ def restokbarang(Aidinya, nambah):
 def hapusbarang():
     print("\n\033[33m== Nonaktifkan Barang ==\033[0m")
     cekdata = spilstok("BIASA")
-    tampilkan_barang(cekdata, "BIASA", "DAFTAR BARANG UNTUK DINONAKTIFKAN", True)
+    tampilkan_barang(cekdata, "BIASA", "DAFTAR BARANG UNTUK DINONAKTIFKAN")
     semua = spilstok("ADMIN")
     Aidibarang = input("Masukkan ID barang yang ingin dinonaktifkan:\n").upper()
     ditemukan = False
@@ -587,13 +648,23 @@ def serch(Aidibarang, role):
 
 def transaksi(jumlahbeli, aidibrg):
     ambil=spilstok("ADMIN")
+    waktu=datetime.now()
+    cadang=cadangan()
+    dikurang=0
     ringkas=0
     for _, lain1 in ambil.items():
         for aidi, lain2 in lain1.items():
             if aidi==aidibrg or aidibrg==lain2['Barcode']:
+                aidibrg=aidi
                 if lain2['Kondisi']==0:
                     return ringkas, 0,[]
-                if lain2['Stok']>=jumlahbeli:
+                for iskan in cadang:
+                    if iskan['ID']==aidibrg and iskan['Kedaluwarsa']!="-":
+                        isiwaktu=datetime.strptime(iskan['Kedaluwarsa'], "%Y-%m-%d")
+                        if isiwaktu.date()<=waktu.date():
+                            dikurang+=iskan['Ditambah']
+                kanya=lain2['Stok']-dikurang
+                if kanya>=jumlahbeli:
                     if aidibrg==lain2['Barcode']:
                         aidibrg=aidi
                     modal, rincian=hitungbersih(aidibrg, jumlahbeli)
@@ -784,12 +855,29 @@ def nambahbarang():
         stkm=input("Masukkan angka yang valid:\n").strip()
     stk=int(stk)
     kdl=input("Masukkan tanggal kedarluwarsa barang (Jika barang dapat kadarluwarsa. Jika tidak, Enter untuk melewati)\n").strip()
-    hasil=tanggalcoy(kdl)
-    while hasil==False and kdl!="":
-        kdl=input("Masukkan tanggal kedarluwarsa yang valid! (Jika barang dapat kadarluwarsa. Jika tidak, Enter untuk melewati)\n").strip()
-        hasil=tanggalcoy(kdl)
     if kdl=="":
+        hasil=True
         kdl="-"
+    else:
+        hasil=tanggalcoy(kdl)
+    while hasil is not True:
+        if hasil=="!valid":
+            kdl=input("Masukkan tanggal kedarluwarsa yang valid!\n").strip()
+        elif hasil=="lewat":
+            kdl=input("Tanggal yang Anda masukkan sudah lewat!\n").strip()
+        elif hasil=="mepet":
+            while True:
+                bukan=input("Tanggal yang anda masukkan mepet, yakin ingin menambahkan? (Y/n)\n").strip().upper()
+                if bukan=="Y" or bukan=="":
+                    hasil=True
+                    break
+                elif bukan=="N":
+                    kdl=input("Masukkan tanggal kedarluwarsa barang!\n").strip()
+                    break
+                else:
+                    print("Masukkan input yang valid!")
+        if hasil is not True:
+            hasil=tanggalcoy(kdl)
     brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()
     while not brcd.isdigit():
         if brcd=="":
@@ -895,7 +983,7 @@ def laba(tanggal, Kondisi="",):
 def diaktifkan():
     print("\n\033[33m== Pulihkan Barang ==\033[0m")
     cekdata = spilstok("EXC")
-    tampilkan_barang(cekdata, "ADMIN", "DAFTAR BARANG UNTUK DIPULIHKAN", True)
+    tampilkan_barang(cekdata, "ADMIN", "DAFTAR BARANG UNTUK DIPULIHKAN")
     semua=spilstok("ADMIN")
     Aidibarang = input("Masukkan ID barang yang ingin dipulihkan:\n").upper()
     ditemukan = False
@@ -962,40 +1050,84 @@ def hapususer():
             print("\033[31mID User tidak ditemukan!\033[0m")
 def hitungbersih(idina, dibeli):
     cadang=cadangan()
+    harini=datetime.now().date()
     asli=spilstok("ADMIN")
     urut=1
     hasil=[]
+    udahFEFO=False
     total=0
     for _, ditel in asli.items():
         for idi in ditel:
             if idi==idina:
                 for isi in cadang:
-                    if isi['ID']==idina and urut<isi['Urut']:
-                        urut=isi['Urut']
-                    if isi['ID']==idina and isi['Urut']==urut and dibeli>0 and isi['Ditambah']>0:
-                        urut+=1
-                        smntr=isi['Ditambah']
-                        mdl=isi['Harga Modal']
-                        if smntr<dibeli:
-                            dambil=smntr
-                            iniuntung=smntr*mdl
-                            isi['Ditambah']=0
-                            dibeli-=smntr
-                        else:
-                            dambil=dibeli
-                            iniuntung=dibeli*mdl
-                            isi['Ditambah']=smntr-dibeli
-                            dibeli=0
+                    if isi['ID']==idina and isi['Kedaluwarsa']=="-":
+                        if urut<isi['Urut']:
+                            urut=isi['Urut']
+                        if isi['ID']==idina and isi['Urut']==urut and dibeli>0 and isi['Ditambah']>0:
+                            urut+=1
+                            smntr=isi['Ditambah']
+                            mdl=isi['Harga Modal']
+                            if smntr<dibeli:
+                                dambil=smntr
+                                iniuntung=smntr*mdl
+                                isi['Ditambah']=0
+                                dibeli-=smntr
+                            else:
+                                dambil=dibeli
+                                iniuntung=dibeli*mdl
+                                isi['Ditambah']=smntr-dibeli
+                                dibeli=0
 
-                        hasil.append({
-                            'ID':idina,
-                            'Urut':isi['Urut'],
-                            'Tanggal':isi['Tanggal'],
-                            'Ditambah':dambil,
-                            'Harga Modal':mdl,
-                            'Kedaluwarsa':isi['Kedaluwarsa']
-                        })
-                        total+=iniuntung
+                            hasil.append({
+                                'ID':idina,
+                                'Urut':isi['Urut'],
+                                'Tanggal':isi['Tanggal'],
+                                'Ditambah':dambil,
+                                'Harga Modal':mdl,
+                                'Kedaluwarsa':isi['Kedaluwarsa']
+                            })
+                            total+=iniuntung
+
+                    elif isi['ID']==idina and isi['Kedaluwarsa']!="-" and not udahFEFO:
+                        tanggalurut=[]
+                        for hitem in cadang:
+                            if hitem['Kedaluwarsa']!="-" and hitem['ID']==idina:
+                                tanggal=datetime.strptime(hitem['Kedaluwarsa'], "%Y-%m-%d").date()
+                            else:
+                                tanggal=None
+                            if tanggal:
+                                sisahari=(tanggal-harini).days
+                            else:
+                                sisahari=0
+                            if hitem['ID']==idina and hitem['Ditambah']>0 and sisahari>0 and tanggal not in tanggalurut:
+                                tanggalurut.append(tanggal)
+                        tanggalurut.sort()
+                        for tanggalpilih in tanggalurut:
+                            tanggalnya=tanggalpilih.strftime("%Y-%m-%d")
+
+                            for isilagi in cadang:
+                                if dibeli<=0:
+                                    break
+
+                                if isilagi['ID']==idina and isilagi['Kedaluwarsa']==tanggalnya and isilagi['Ditambah']>0:
+                                    smntr=isilagi['Ditambah']
+                                    mdl=isilagi['Harga Modal']
+
+                                    if smntr<dibeli:
+                                        dambil=smntr
+                                        isilagi['Ditambah']=0
+                                        dibeli-=smntr
+                                    else:
+                                        dambil=dibeli
+                                        isilagi['Ditambah']=smntr-dibeli
+                                        dibeli=0
+
+                                    hasil.append({'ID':idina,'Urut':isilagi['Urut'],'Tanggal':isilagi['Tanggal'],'Ditambah':dambil,'Harga Modal':mdl,'Kedaluwarsa':isilagi['Kedaluwarsa']})
+                                    total+=dambil*mdl
+
+                            if dibeli<=0:
+                                break
+                        udahFEFO=True
     simpancadang(cadang)
     return total, hasil
 
@@ -1367,6 +1499,12 @@ def miriplaba(awal, akhir):
 def tanggalcoy(cek):
     try:
         tanggal=datetime.strptime(cek, "%Y-%m-%d")
-        return tanggal.strftime("%Y-%m-%d")==cek
+        if tanggal.strftime("%Y-%m-%d")!=cek:
+            return "!valid"
+        harini=datetime.now().date()
+        if tanggal.date()<harini:
+            return "lewat"
+        else:
+            return True
     except ValueError:
-        return False
+        return "!valid"
