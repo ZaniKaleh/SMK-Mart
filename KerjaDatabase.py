@@ -1158,50 +1158,65 @@ def hitungbersih(idina, dibeli):
     return total, hasil
 
 def kurangibarang(Aidinya, dikurangi, alasan):
-    urut = 1
-    datanya = spilstok("ADMIN")
-    cadang = cadangan()
-    hasil = "Blum"
-    inito=0
+    datanya=spilstok("ADMIN")
+    cadang=cadangan()
+    ditel=None
     total=0
+
     for _, detailygy in datanya.items():
-        for Idikan, ditel in detailygy.items():
-            if Idikan == Aidinya:
-                if ditel['Stok'] < dikurangi:
-                    hasil = "Gk cukup"
-                else:
-                    for isine in reversed(cadang):
-                        if isine['ID'] == Aidinya and isine['Ditambah'] > 0:
-                            if urut < isine['Urut']:
-                                urut = isine['Urut']
-                            asli = isine['Ditambah']
-                            inilo = dikurangi
-                            if asli >= inilo:
-                                isine['Ditambah'] -= inilo
-                                ditel['Stok'] -= inilo
-                                dikurangi = 0
-                                if alasan=="rsk":
-                                    inito=isine['Harga Modal']*inilo
-                                    total+=inito
-                            else:
-                                isine['Ditambah'] = 0
-                                ditel['Stok'] -= asli
-                                dikurangi -= asli
-                                if alasan=="rsk":
-                                    inito=isine['Harga Modal']*asli
-                                    total+=inito
-                            hasil = "Dikurangi"
-                            if dikurangi > 0:
-                                urut -= 1
-                            else:
-                                break
+        for Idikan, detail in detailygy.items():
+            if Idikan==Aidinya:
+                ditel=detail
                 break
+        if ditel is not None:
+            break
+    if ditel is None:
+        return "Blum"
+    if ditel['Stok']<dikurangi:
+        return "Gk cukup"
+
+    # Pisahkan urutan bertanggal dan urutan tanpa tanggal
+    batchtanggal=[]
+    batchfifo=[]
+    tersedia=0
+    for isi in cadang:
+        if isi['ID']==Aidinya and isi['Ditambah']>0:
+            tersedia+=isi['Ditambah']
+            if isi['Kedaluwarsa']=="-":
+                batchfifo.append(isi)
+            else:
+                batchtanggal.append(isi)
+    if tersedia<dikurangi:
+        return "Gk cukup"
+
+    batchtanggal.sort(key=lambda isi: (datetime.strptime(isi['Kedaluwarsa'], "%Y-%m-%d").date(), isi['Urut']))
+    batchfifo.sort(key=lambda isi: isi['Urut'])
+
+    batchbarang=batchtanggal+batchfifo
+    sisa=dikurangi
+
+    for isi in batchbarang:
+        if sisa<=0:
+            break
+
+        if isi['Ditambah']<sisa:
+            diambil=isi['Ditambah']
+        else:
+            diambil=sisa
+
+        isi['Ditambah']-=diambil
+        ditel['Stok']-=diambil
+        sisa-=diambil
+        if alasan=="rsk":
+            total+=isi['Harga Modal']*diambil
+    if sisa>0:
+        return "Gk cukup"
     if alasan=="rsk":
         simpanhari(rusak=total)
+
     simpanstok(datanya)
     simpancadang(cadang)
-    return hasil
-
+    return "Dikurangi"
 def bukahari():
     keluar=[]
     try:
@@ -1279,71 +1294,72 @@ def simpanhari(bersih=0, kotor=0, rusak=0, modal=0):
             )
 
 def hapuskeranjang(ygdihapus, IDdihapus, rincian):
-    cek = spilstok("ADMIN")
-    itulah = cadangan()
-    barang = None
-    for _, iye in cek.items():
-        if IDdihapus in iye:
-            barang = iye[IDdihapus]
-            break
-    if barang is None or ygdihapus <= 0:
-        return False
-    tersedia = 0
-    for data in rincian:
-        if data['ID'] == IDdihapus:
-            tersedia += data['Ditambah']
-    if ygdihapus > tersedia:
-        return False
-    jumlahbaru = tersedia - ygdihapus
-    for data in rincian:
-        if data['ID'] != IDdihapus or data['Ditambah'] <= 0:
-            continue
-        ditemukan = False
-        for isi in itulah:
-            if isi['ID'] == data['ID'] and isi['Urut'] == data['Urut']:
-                isi['Ditambah'] += data['Ditambah']
-                ditemukan = True
+    cek=spilstok("ADMIN")
+    itulah=cadangan()
+    barang=None
+
+    # Cari barang di stok
+    for _, ise in cek.items():
+        for idi, iye in ise.items():
+            if IDdihapus==idi:
+                #Tangkap kalo udh ketemu
+                barang=iye
                 break
-        if not ditemukan:
-            itulah.append({
-                'ID': data['ID'],
-                'Urut': data['Urut'],
-                'Tanggal': data['Tanggal'],
-                'Ditambah': data['Ditambah'],
-                'Harga Modal': data['Harga Modal']
-            })
-    rincianbaru = [
-        data.copy() for data in rincian
-        if data['ID'] != IDdihapus
-    ]
-    batchbarang = sorted(
-        [isi for isi in itulah if isi['ID'] == IDdihapus],
-        key=lambda isi: isi['Urut']
-    )
-    sisa = jumlahbaru
-    for isi in batchbarang:
-        if sisa <= 0:
+        if barang is not None:
             break
-        if isi['Ditambah'] <= 0:
-            continue
-        diambil = min(sisa, isi['Ditambah'])
-        isi['Ditambah'] -= diambil
-        rincianbaru.append({
-            'ID': isi['ID'],
-            'Urut': isi['Urut'],
-            'Tanggal': isi['Tanggal'],
-            'Ditambah': diambil,
-            'Harga Modal': isi['Harga Modal']
-        })
-        sisa -= diambil
-    if sisa > 0:
+
+    if barang is None or ygdihapus<=0:
         return False
+
+    # Salin rincian biar keranjang asli tetep utuh
+    rincianbaru=[]
+    for data in rincian:
+        rincianbaru.append(data.copy())
+
+    sisa=ygdihapus
+
+    # Mulai dari yang paling akhir
+    for nomor in range(len(rincian)-1, -1, -1):
+        data=rincian[nomor]
+
+        if data['ID']!=IDdihapus or data['Ditambah']<=0 or sisa<=0:
+            continue
+
+        if data['Ditambah']<sisa:
+            dikembalikan=data['Ditambah']
+        else:
+            dikembalikan=sisa
+
+        # Kembalikan stok ke batch asal
+        ditemukan=False
+        for isi in itulah:
+            if isi['ID']==data['ID'] and isi['Urut']==data['Urut']:
+                isi['Ditambah']+=dikembalikan
+                ditemukan=True
+                break
+
+        if ditemukan==False:
+            return False
+
+        # Kurangi rincian keranjang
+        rincianbaru[nomor]['Ditambah']-=dikembalikan
+        if rincianbaru[nomor]['Ditambah']==0:
+            del rincianbaru[nomor]
+
+        sisa-=dikembalikan
+
+    if sisa>0:
+        return False
+
+    # Simpan salinan file lama untuk jaga-jaga
     try:
-        Stoklam = Stok.read_text(encoding='utf-8')
-        Cadlam = Ditelstok.read_text(encoding='utf-8')
+        Stoklam=Stok.read_text(encoding='utf-8')
+        Cadlam=Ditelstok.read_text(encoding='utf-8')
     except OSError:
         return False
-    barang['Stok'] += ygdihapus
+
+    barang['Stok']+=ygdihapus
+
     try:
         simpancadang(itulah)
         simpanstok(cek)
@@ -1354,7 +1370,9 @@ def hapuskeranjang(ygdihapus, IDdihapus, rincian):
         except OSError:
             print("\033[31mPeringatan: Gagal memulihkan file stok!\033[0m")
         return False
-    rincian[:] = rincianbaru
+
+    # Terapkan rincian baru ke keranjang setelah penyimpanan berhasil
+    rincian[:]=rincianbaru
     return True
 
 def Pewe(prompt="Password : "):
@@ -1528,7 +1546,7 @@ def tanggalcoy(cek):
         if tanggal.strftime("%Y-%m-%d")!=cek:
             return "!valid"
         harini=datetime.now().date()
-        if tanggal.date()<harini:
+        if tanggal.date()<=harini:
             return "lewat"
         else:
             return True
