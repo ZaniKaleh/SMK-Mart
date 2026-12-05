@@ -169,9 +169,11 @@ def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG",
                     kedal=datetime.strptime(ni['Kedaluwarsa'], "%Y-%m-%d").date()
                     tinggal=(kedal-tanggal).days
                     if tinggal>0 and tinggal<=30:
-                        print(f"    {RED}{ni['Ditambah']}{RESET} dari stok akan kedaluwarsa dalam {RED}{tinggal}{RESET} hari lagi, {RED}SEGERA KELUARKAN DARI STOK!{RESET}")
+                        print(f"    {BOLD}{RED}{ni['Ditambah']}{RESET} {BOLD}dari stok akan kedaluwarsa dalam {RED}{tinggal}{RESET} {BOLD}hari lagi, {RED}SEGERA KELUARKAN DARI STOK!{RESET}")
                     elif tinggal<=0:
                         print(f"    {RED}{ni['Ditambah']}{RESET} dari stok sudah kedaluwarsa, {RED}{BOLD}SEGERA KELUARKAN DARI STOK!{RESET}")
+        print("=" * 101)
+        print(f"{GREEN}HIJAU{RESET}: Masih banyak.  {YELLOW}KUNING{RESET}: Aman.  {RED}MERAH{RESET}: Mendekati Stok Minimum.")
         print("=" * 101)
     return tampilkan_halaman(items, cetak, judul,
                              pilihan_langsung=pilihan_langsung,
@@ -645,7 +647,9 @@ def hapusbarang():
     else:
         simpanstok(semua)
 def serch(Aidibarang, role):
+    cadang=cadangan()
     otw=spilstok(role)
+    tanggal=datetime.now().date()
     for _, isinya in otw.items():
         for Aidiya, ditails in isinya.items():
             if Aidibarang==Aidiya or Aidibarang==ditails['Barcode']:
@@ -658,6 +662,14 @@ def serch(Aidibarang, role):
                         print("-"*75)
                         harga = f"Rp {ditails['Harga']:,.0f}".replace(",", ".")
                         print(f"{Aidiya:<10} | {ditails['Nama Barang']:<30} | {ditails['Stok']:>6} pcs | {harga:>16}")
+                        for ini in cadang:
+                            if ini['ID']==Aidiya and ini['Kedaluwarsa']!="-" and ini['Ditambah']>0:
+                                kedal=datetime.strptime(ini['Kedaluwarsa'], "%Y-%m-%d").date()
+                                tinggal=(kedal-tanggal).days
+                                if tinggal>0 and tinggal<=30:
+                                    print(f"    {BOLD}{RED}{ini['Ditambah']}{RESET} {BOLD}dari stok akan kedaluwarsa dalam {RED}{tinggal}{RESET} {BOLD}hari lagi, {RED}SEGERA KELUARKAN DARI STOK!{RESET}")
+                                elif tinggal<=0:
+                                    print(f"    {RED}{ini['Ditambah']}{RESET} dari stok sudah kedaluwarsa, {RED}{BOLD}SEGERA KELUARKAN DARI STOK!{RESET}")
                         return Aidiya
                 else:
                     if ditails['Kondisi']==0:
@@ -668,6 +680,15 @@ def serch(Aidibarang, role):
                         print("-"*75)
                         harga = f"Rp {ditails['Harga']:,.0f}".replace(",", ".")
                         print(f"{Aidiya:<10} | {ditails['Nama Barang']:<30} | {ditails['Stok']:>6} pcs | {harga:>16}")
+                        for ini in cadang:
+                            if ini['ID']==Aidiya and ini['Kedaluwarsa']!="-" and ini['Ditambah']>0:
+                                kedal=datetime.strptime(ini['Kedaluwarsa'], "%Y-%m-%d").date()
+                                tinggal=(kedal-tanggal).days
+                                if tinggal>0 and tinggal<=30:
+                                    print(f"    {BOLD}{RED}{ini['Ditambah']}{RESET} {BOLD}dari stok akan kedaluwarsa dalam {RED}{tinggal}{RESET} {BOLD}hari lagi, {RED}SEGERA KELUARKAN DARI STOK!{RESET}")
+                                elif tinggal<=0:
+                                    print(f"    {RED}{ini['Ditambah']}{RESET} dari stok sudah kedaluwarsa, {RED}{BOLD}SEGERA KELUARKAN DARI STOK!{RESET}")
+
                         return Aidiya
 
     return "#$"

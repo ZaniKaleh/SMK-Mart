@@ -43,7 +43,7 @@ def Gudangnya(username, role):
                                 print("\033[31mMasukkan input yang valid!\033[0m")
                     case "2":
                         while True:
-                            pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi/Hapus barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
+                            pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
                             match pilih2:
                                 case "1":
                                     cekstok=KerjaDatabase.spilstok(role)
