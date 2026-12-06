@@ -7,3 +7,4 @@ obat|OBT
 furnitur|FNT
 minuman|MNM
 hiburan|HBR
+tes|TES

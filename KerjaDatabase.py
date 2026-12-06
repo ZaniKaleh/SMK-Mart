@@ -872,20 +872,20 @@ def nambahbarang():
     slesai=False
     for _, isin in stok.items():
         for _, lain in isin.items():
-                    while slesai==False:
-                        nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
-                        if  lain['Nama Barang']==nam:
-                            print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
-                            continue
-                        elif "|" in nam:
-                            print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
-                            continue
-                        elif len(nam)>22:
-                            print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
-                            continue
-                        else:
-                            slesai=True
-                            break
+            while slesai==False:
+                nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
+                if  lain['Nama Barang']==nam:
+                    print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
+                    continue
+                elif "|" in nam:
+                    print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
+                    continue
+                elif len(nam)>22:
+                    print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
+                    continue
+                else:
+                    slesai=True
+                    break
     stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
         stk=input("Masukkan angka yang valid!:\n").strip()
