@@ -1,15 +1,17 @@
 import sys
 import os
 
-from KerjaDatabase import bersihkan_layar; os.system("")
+from KerjaDatabase import BG_YELLOW, bersihkan_layar; os.system("")
 
-def punyaadmin(username, role):
+def punyaadmin(username, role, tanda=False):
     import Gudang
     import Kasir
     import KerjaDatabase
     import Main
 
     while True:
+                if tanda:
+                    print(f"{KerjaDatabase.BG_YELLOW}Anda saat ini sedang masuk dengan akun DEMO\nUsername: Admin. Password: Admin.{KerjaDatabase.RESET}")
                 print("\n\033[33m---------Selamat Datang di Kontrol Admin---------\033[0m")
                 print("Tugas apa yang ingin dilakukan?")
                 print("1    : Manajemen User")
