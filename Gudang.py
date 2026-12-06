@@ -43,10 +43,13 @@ def Gudangnya(username, role):
                                 print("\033[31mMasukkan input yang valid!\033[0m")
                     case "2":
                         while True:
-                            pilih2=input("1= Edit Harga informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
+                            pilih2=input("1= Edit informasi barang (Edit nama barang/Harga Jual/Stok minimum)\n2= Restock barang\n3= Kurangi barang\n4= Tambahkan Barang Baru\n5= Pulihkan atau Hapus barang\n0= Kembali\n\n")
                             match pilih2:
                                 case "1":
                                     cekstok=KerjaDatabase.spilstok(role)
+                                    if cekstok=={}:
+                                        print(f"{KerjaDatabase.RED}Data Barang kosong!{KerjaDatabase.RESET}")
+                                        continue
                                     KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIUBAH", True)
                                     ubah=input("Masukkan ID barang yang ingin Anda edit!\n").upper().strip()
                                     while not ubah.isalnum():
@@ -100,6 +103,9 @@ def Gudangnya(username, role):
                                         print("\033[31mMasukkan angka yang valid!\033[0m")
                                 case "2":
                                     cekstok=KerjaDatabase.spilstok(role)
+                                    if cekstok=={}:
+                                        print(f"{KerjaDatabase.RED}Data Barang kosong!{KerjaDatabase.RESET}")
+                                        continue
                                     KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK RESTOK", True)
                                     ubah=input("Masukkan ID barang yang ingin Anda restock!\n").upper().strip()
                                     while not ubah.isalnum():
@@ -116,6 +122,9 @@ def Gudangnya(username, role):
                                             print("\033[32mBerhasil restock!\033[0m")
                                 case "3":
                                     cekstok=KerjaDatabase.spilstok("ADMIN")
+                                    if cekstok=={}:
+                                        print(f"{KerjaDatabase.RED}Data Barang kosong!{KerjaDatabase.RESET}")
+                                        continue
                                     tes=KerjaDatabase.tampilkan_barang(cekstok, role, "DAFTAR BARANG UNTUK DIKURANGI", True)
                                     if tes=="0":
                                         break
@@ -149,6 +158,10 @@ def Gudangnya(username, role):
                                 case "4":
                                     KerjaDatabase.nambahbarang()
                                 case "5":
+                                    cekstok=KerjaDatabase.spilstok(role)
+                                    if cekstok=={}:
+                                        print(f"{KerjaDatabase.RED}Data Barang kosong!{KerjaDatabase.RESET}")
+                                        continue
                                     while True:
                                         try:
                                             opsi4=int(input("Ingin menghapus atau memulihkan barang?\n1= Hapus\n2= Pulihkan\n0= Keluar\n\n"))

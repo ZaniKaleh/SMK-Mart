@@ -98,3 +98,4 @@ minuman|MNM037|Energen Cokelat sachet|16|6500|3|1|8996001440049
 minuman|MNM038|Le Mineral 600 ml|26|2500|2|1|8996001600269
 hiburan|HBR001|Kontroller PS3|27|79000|2|1|0590252698899
 tes|TES001|Tes|2|200|1|1|-
+ahad|AHD001|AMAD|2|1|1|1|-

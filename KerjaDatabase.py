@@ -158,7 +158,7 @@ def tampilkan_barang(data, role="BIASA", judul="DAFTAR BARANG",
             status = "Aktif" if detail['Kondisi'] == 1 else "Nonaktif"
             sbntr=detail['Stok Minimum']+3
             sbntr1=sbntr+detail['Stok Minimum']
-            if sbntr==detail['Stok']:
+            if sbntr>=detail['Stok']:
                 print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {RED}{detail['Stok']:>6}{RESET} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
             elif sbntr<detail['Stok']<sbntr1:
                 print(f"{aidi:<10} | {detail['Nama Barang']:<30} | {YELLOW}{detail['Stok']:>6}{RESET} pcs | {harga:>16} | {detail['Stok Minimum']:>10} | {status if role == 'ADMIN' else '':<10}")
@@ -868,24 +868,27 @@ def nambahbarang():
 
     eidi = f"{inisial}{maks_id + 1:03d}"
     print(f"\n\033[33mID Otomatis dibuat: {eidi}\033[0m")
-    nam=""
-    slesai=False
+    nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
+    bahaya=None
     for _, isin in stok.items():
         for _, lain in isin.items():
-            while slesai==False:
-                nam=input("Masukkan Nama Barangmu (Maksimal 22 karakter):\n").strip()
-                if  lain['Nama Barang']==nam:
-                    print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
-                    continue
-                elif "|" in nam:
-                    print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
-                    continue
-                elif len(nam)>22:
-                    print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
-                    continue
-                else:
-                    slesai=True
-                    break
+            if  lain['Nama Barang']==nam:
+                bahaya=lain['Nama Barang']
+    while True:
+        if bahaya==nam:
+            print("\033[31mNama barang yang sama persis ditemukan, masukkan yang lain!:\033[0m")
+            nam=input().strip()
+        elif "|" in nam:
+            print("\033[31mTidak boleh terdapat '|' dalam nama barang\033[0m")
+            nam=input().strip()
+        elif len(nam)>22:
+            print("\033[31mNama Barang tidak boleh melebihi 22 karakter!\033[0m")
+            nam=input().strip()
+        elif nam=="":
+            nam=input("Nama barang tidak boleh kosong!\n").strip()
+        else:
+            slesai=True
+            break
     stk=input("Masukkan Stok awal:\n").strip()
     while not stk.isdigit():
         stk=input("Masukkan angka yang valid!:\n").strip()
@@ -923,6 +926,8 @@ def nambahbarang():
                     break
                 else:
                     print("Masukkan input yang valid!")
+        if kdl=="":
+            break
         if hasil is not True:
             hasil=tanggalcoy(kdl)
     brcd=input("Daftarkan Barcode disini (Enter untuk melewati)\n").strip()

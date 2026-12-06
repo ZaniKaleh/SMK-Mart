@@ -42,6 +42,8 @@ def punyaadmin(username, role, tanda=False):
                                     KerjaDatabase.tampilkan_user(daftaruser)
                                 KerjaDatabase.hapususer()
                             elif pilih=="4":
+                                if len(daftaruser)<=0:
+                                    print(f"{KerjaDatabase.RED}Tidak terdapat User!{KerjaDatabase.RESET}")
                                 KerjaDatabase.diaktifkanuser()
                             elif pilih=="5":
                                 if len(daftaruser)<=0:
