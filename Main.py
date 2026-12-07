@@ -27,7 +27,7 @@ def Login(tanda=False):
         validasiuser=KerjaDatabase.login(username,password)
         if validasiuser =="YaAdmin" :
             KerjaDatabase.bersihkan_layar()
-            Admin.punyaadmin(username, "ADMIN", tanda=False)
+            Admin.punyaadmin(username, "ADMIN", tanda2=tanda)
         elif validasiuser=="YaKasir":
             KerjaDatabase.bersihkan_layar()
             Kasir.Kasirnya("KASIR", username)
